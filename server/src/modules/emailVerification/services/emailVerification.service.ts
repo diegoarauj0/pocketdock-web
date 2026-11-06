@@ -1,14 +1,14 @@
-import * as invalidEmailVerificationCode from "../exceptions/invalidEmailVerificationCode.exception";
-import { isUniqueConstraintError } from "src/infrastructure/database/helpers/isUniqueConstraintError";
-import * as concurrentEmailVerification from "../exceptions/concurrentEmailVerification.exception";
-import { EmailVerificationEntity, EmailVerificationType } from "../emailVerification.entity";
-import { EmailVerificationRepository } from "../repositories/emailVerification.repository";
-import { MailTranslationService } from "src/modules/mail/services/mailTranslation.service";
-import { VerificationStrategyRegistry } from "../verificationStrategy.registry";
-import { EMAIL_VERIFICATION_CONSTANT } from "../emailVerification.constant";
-import { MailService } from "src/modules/mail/services/mail.service";
-import { CryptoService } from "src/common/services/crypto.service";
-import { Locale } from "src/modules/mail/mail.constant";
+import * as invalidEmailVerificationCode from "../exceptions/invalidEmailVerificationCode.exception.js";
+import { isUniqueConstraintError } from "@/infrastructure/database/helpers/isUniqueConstraintError.js";
+import * as concurrentEmailVerification from "../exceptions/concurrentEmailVerification.exception.js";
+import { EmailVerificationEntity, EmailVerificationType } from "../emailVerification.entity.js";
+import { EmailVerificationRepository } from "../repositories/emailVerification.repository.js";
+import { MailTranslationService } from "@/modules/mail/services/mailTranslation.service.js";
+import { VerificationStrategyRegistry } from "../verificationStrategy.registry.js";
+import { EMAIL_VERIFICATION_CONSTANT } from "../emailVerification.constant.js";
+import { MailService } from "@/modules/mail/services/mail.service.js";
+import { CryptoService } from "@/common/services/crypto.service.js";
+import { Locale } from "@/modules/mail/mail.constant.js";
 import { Injectable, Logger } from "@nestjs/common";
 
 interface InterfaceSendProps {

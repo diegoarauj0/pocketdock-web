@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { UserEntity } from "src/modules/users/user.entity";
+import { UserEntity } from "@/modules/users/user.entity.js";
 
 export class AdminUserSummaryResponseDto {
   @ApiProperty({

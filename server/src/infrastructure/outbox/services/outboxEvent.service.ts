@@ -1,5 +1,5 @@
-import { OutboxEventRepository } from "../repositories/outboxEvent.repository";
-import { OutboxEventEntity, OutboxEventStatus } from "../outboxEvent.entity";
+import { OutboxEventRepository } from "../repositories/outboxEvent.repository.js";
+import { OutboxEventEntity, OutboxEventStatus } from "../outboxEvent.entity.js";
 import { Injectable, Logger } from "@nestjs/common";
 
 interface InterfaceCallbacks {

@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { UserEntity } from "../user.entity";
+import { UserEntity } from "../user.entity.js";
 
 export class PublicUserResponseDto {
   @ApiProperty({

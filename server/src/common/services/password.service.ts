@@ -1,4 +1,4 @@
-import { PASSWORD_CONSTANT } from "../password.constant";
+import { PASSWORD_CONSTANT } from "../password.constant.js";
 import { Injectable } from "@nestjs/common";
 import bcryptjs from "bcryptjs";
 

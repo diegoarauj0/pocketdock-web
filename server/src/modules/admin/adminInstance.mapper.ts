@@ -1,7 +1,7 @@
-import { AdminInstanceResponseDto } from "./dtos/adminInstance.dto";
-import { InstanceEntity } from "src/modules/instances/instance.entity";
-import { maskEmail } from "./helpers/maskEmail.helper";
-import { env } from "src/config/env";
+import { AdminInstanceResponseDto } from "./dtos/adminInstance.dto.js";
+import { InstanceEntity } from "@/modules/instances/instance.entity.js";
+import { maskEmail } from "./helpers/maskEmail.helper.js";
+import { env } from "@/config/env.js";
 
 export class AdminInstanceMapper {
   public static toResponse(instance: InstanceEntity): AdminInstanceResponseDto {

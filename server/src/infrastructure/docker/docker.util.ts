@@ -1,4 +1,4 @@
-import { InterfaceDockerApiError } from "./docker.type";
+import { InterfaceDockerApiError } from "./docker.type.js";
 
 export function isDockerApiError(error: unknown): error is InterfaceDockerApiError {
   return typeof error === "object" && error !== null && "statusCode" in error && typeof error.statusCode === "number";

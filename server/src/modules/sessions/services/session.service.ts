@@ -1,10 +1,10 @@
-import { CryptoService } from "src/common/services/crypto.service";
-import { InvalidSessionException, InvalidSessionReason } from "../exceptions/invalidSession.exception";
-import { SessionRepository } from "../repositories/session.repository";
-import { JWTService } from "src/modules/sessions/services/jwt.service";
-import { SessionEntity, SessionRevokeType } from "../session.entity";
-import { UserEntity } from "src/modules/users/user.entity";
-import { SESSION_CONSTANT } from "../session.constant";
+import { CryptoService } from "@/common/services/crypto.service.js";
+import { InvalidSessionException, InvalidSessionReason } from "../exceptions/invalidSession.exception.js";
+import { SessionRepository } from "../repositories/session.repository.js";
+import { JWTService } from "@/modules/sessions/services/jwt.service.js";
+import { SessionEntity, SessionRevokeType } from "../session.entity.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
+import { SESSION_CONSTANT } from "../session.constant.js";
 import { Injectable, Logger } from "@nestjs/common";
 
 interface InterfaceCreateProps {

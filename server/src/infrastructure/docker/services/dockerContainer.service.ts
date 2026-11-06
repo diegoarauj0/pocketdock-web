@@ -5,12 +5,12 @@ import {
   InterfaceContainerStatus,
   InterfaceCreateContainerOptions,
   InterfaceExecResult,
-} from "../docker.type";
-import { DockerService } from "./docker.service";
-import { isNotFoundError } from "../docker.util";
+} from "../docker.type.js";
+import { DockerService } from "./docker.service.js";
+import { isNotFoundError } from "../docker.util.js";
 import { Injectable } from "@nestjs/common";
 import { Writable } from "node:stream";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 import Docker from "dockerode";
 
 @Injectable()

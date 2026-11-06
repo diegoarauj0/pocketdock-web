@@ -1,5 +1,5 @@
 import { Column, Entity, Index, PrimaryColumn, UpdateDateColumn } from "typeorm";
-import { USER_CONSTANT } from "./user.constant";
+import { USER_CONSTANT } from "./user.constant.js";
 import { CreateDateColumn } from "typeorm";
 
 @Entity({ name: "users" })

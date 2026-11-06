@@ -1,11 +1,11 @@
-import { LastAdminException } from "../exceptions/lastAdmin.exception";
-import { UserNotFoundException } from "../exceptions/userNotFoundException.exception";
-import { InstancesService } from "src/modules/instances/services/instances.service";
-import { UsersRepository } from "../repositories/users.repository";
-import { UserEntity } from "../user.entity";
+import { LastAdminException } from "../exceptions/lastAdmin.exception.js";
+import { UserNotFoundException } from "../exceptions/userNotFoundException.exception.js";
+import { InstancesService } from "@/modules/instances/services/instances.service.js";
+import { UsersRepository } from "../repositories/users.repository.js";
+import { UserEntity } from "../user.entity.js";
 import { Injectable } from "@nestjs/common";
 import { DataSource } from "typeorm";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 @Injectable()
 export class UsersService {

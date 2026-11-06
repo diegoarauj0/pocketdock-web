@@ -1,4 +1,4 @@
-import { UserEntity } from "src/modules/users/user.entity";
+import { UserEntity } from "@/modules/users/user.entity.js";
 import * as typeorm from "typeorm";
 
 export enum InstanceStatus {

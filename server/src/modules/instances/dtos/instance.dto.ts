@@ -1,5 +1,5 @@
 import { IsNotEmpty, IsString, IsUUID } from "class-validator";
-import { InstanceEntity, InstanceStatus } from "../instance.entity";
+import { InstanceEntity, InstanceStatus } from "../instance.entity.js";
 import { ApiProperty } from "@nestjs/swagger";
 
 export class InstanceIdParamsDto {

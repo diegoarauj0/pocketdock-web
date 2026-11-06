@@ -1,6 +1,6 @@
-import { AccountsRepository } from "./repositories/accounts.repository";
-import { AccountsService } from "./services/accounts.service";
-import { AccountEntity } from "./account.entity";
+import { AccountsRepository } from "./repositories/accounts.repository.js";
+import { AccountsService } from "./services/accounts.service.js";
+import { AccountEntity } from "./account.entity.js";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { Module } from "@nestjs/common";
 

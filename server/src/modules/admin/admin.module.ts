@@ -1,9 +1,9 @@
-import { AdminBootstrapService } from "./services/adminBootstrap.service";
-import { SessionModule } from "src/modules/sessions/session.module";
-import { InstanceModule } from "src/modules/instances/instance.module";
-import { UsersModule } from "src/modules/users/users.module";
-import { AdminController } from "./controllers/admin.controller";
-import { AdminService } from "./services/admin.service";
+import { AdminBootstrapService } from "./services/adminBootstrap.service.js";
+import { SessionModule } from "@/modules/sessions/session.module.js";
+import { InstanceModule } from "@/modules/instances/instance.module.js";
+import { UsersModule } from "@/modules/users/users.module.js";
+import { AdminController } from "./controllers/admin.controller.js";
+import { AdminService } from "./services/admin.service.js";
 import { Module } from "@nestjs/common";
 
 @Module({

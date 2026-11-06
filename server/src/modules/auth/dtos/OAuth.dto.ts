@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { OAuthStrategyID } from "../strategies/base.strategy";
+import { OAuthStrategyID } from "../strategies/base.strategy.js";
 import { IsEnum, IsNotEmpty, IsString } from "class-validator";
 
 export class StrategyIDParamsDto {

@@ -1,11 +1,11 @@
-import { MailStrategyID } from "src/modules/mail/strategies/base.strategy";
+import { MailStrategyID } from "@/modules/mail/strategies/base.strategy.js";
 import { randomBytes } from "node:crypto";
 import { config } from "dotenv";
 import path from "node:path";
 import { z } from "zod";
 
 config({
-  path: [path.join(__dirname, "..", "..", "..", ".env")],
+  path: [path.join(import.meta.dirname, "..", "..", "..", ".env")],
 });
 
 const envSchema = z.object({
@@ -43,6 +43,8 @@ const envSchema = z.object({
     .transform((val) => val.split(",").map((item) => item.trim()))
     .default(["log", "error"]),
   LOCK_DEFAULT_TIMEOUT_MS: z.coerce.number().int().positive().default(30_000),
+  OBSERVE_APP_KEY: z.string().optional(),
+  OBSERVE_APP_SECRET: z.string().optional(),
   BOOTSTRAP_ADMIN_EMAIL: z
     .string()
     .default("")

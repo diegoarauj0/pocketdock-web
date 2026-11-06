@@ -1,4 +1,4 @@
-import { AccountEntity, AccountProvider } from "../account.entity";
+import { AccountEntity, AccountProvider } from "../account.entity.js";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Injectable } from "@nestjs/common";
 import { Repository } from "typeorm";

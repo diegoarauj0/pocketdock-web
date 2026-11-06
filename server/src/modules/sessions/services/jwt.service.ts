@@ -1,9 +1,9 @@
-import { InvalidTokenException, InvalidTokenReason } from "../exceptions/invalidToken.exception";
-import JWT, { JsonWebTokenError, TokenExpiredError } from "jsonwebtoken";
-import { SESSION_CONSTANT } from "../session.constant";
+import { InvalidTokenException, InvalidTokenReason } from "../exceptions/invalidToken.exception.js";
+import JWT from "jsonwebtoken";
+import { SESSION_CONSTANT } from "../session.constant.js";
 import { Injectable } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 interface InterfaceCreateAccessTokenProps {
   sessionId: string;
@@ -71,11 +71,11 @@ export class JWTService {
   }
 
   private handlerError(error: unknown, name: string): any {
-    if (error instanceof TokenExpiredError) {
+    if (error instanceof JWT.TokenExpiredError) {
       return new InvalidTokenException(name, InvalidTokenReason.EXPIRED);
     }
 
-    if (error instanceof JsonWebTokenError) {
+    if (error instanceof JWT.JsonWebTokenError) {
       return new InvalidTokenException(name, InvalidTokenReason.INVALID);
     }
 

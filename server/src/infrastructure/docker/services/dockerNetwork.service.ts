@@ -1,4 +1,4 @@
-import { DockerService } from "./docker.service";
+import { DockerService } from "./docker.service.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()
@@ -10,7 +10,7 @@ export class DockerNetworkService {
 
     const networks = await dockerClient.listNetworks();
 
-    if (networks.some((network) => network.Name === name)) {
+    if (networks.some((network: any) => network.Name === name)) {
       return false;
     }
 

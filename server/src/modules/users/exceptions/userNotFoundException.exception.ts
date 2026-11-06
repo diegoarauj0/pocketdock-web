@@ -1,4 +1,4 @@
-import { BaseException, BaseExceptionCode } from "src/common/exceptions/base.exception";
+import { BaseException, BaseExceptionCode } from "@/common/exceptions/base.exception.js";
 import { HttpStatus } from "@nestjs/common";
 
 export class UserNotFoundException extends BaseException<{ reason: "NOT_FOUND" }> {

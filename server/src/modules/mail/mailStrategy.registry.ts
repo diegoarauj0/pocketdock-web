@@ -1,8 +1,8 @@
-import { InterfaceBaseMailStrategy, MailStrategyID } from "./strategies/base.strategy";
-import { ResendMailStrategy } from "./strategies/resend.strategy";
-import { LocalMailStrategy } from "./strategies/local.strategy";
+import { InterfaceBaseMailStrategy, MailStrategyID } from "./strategies/base.strategy.js";
+import { ResendMailStrategy } from "./strategies/resend.strategy.js";
+import { LocalMailStrategy } from "./strategies/local.strategy.js";
 import { Injectable } from "@nestjs/common";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 @Injectable()
 export class MailStrategyRegistry {

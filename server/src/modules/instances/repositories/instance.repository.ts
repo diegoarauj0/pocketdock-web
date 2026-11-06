@@ -1,4 +1,4 @@
-import { InstanceEntity, InstanceStatus } from "../instance.entity";
+import { InstanceEntity, InstanceStatus } from "../instance.entity.js";
 import { Repository, UpdateResult } from "typeorm";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Injectable } from "@nestjs/common";

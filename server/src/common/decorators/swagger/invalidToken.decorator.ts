@@ -1,5 +1,5 @@
-import { BaseExceptionCode } from "src/common/exceptions/base.exception";
-import { ErrorResponseDto } from "src/common/dtos/errorResponse.dto";
+import { BaseExceptionCode } from "@/common/exceptions/base.exception.js";
+import { ErrorResponseDto } from "@/common/dtos/errorResponse.dto.js";
 import { applyDecorators, HttpStatus } from "@nestjs/common";
 import { ApiForbiddenResponse } from "@nestjs/swagger";
 

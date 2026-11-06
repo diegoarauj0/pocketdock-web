@@ -1,9 +1,9 @@
-import { InvalidTokenException, InvalidTokenReason } from "src/modules/sessions/exceptions/invalidToken.exception";
-import { SessionService } from "src/modules/sessions/services/session.service";
-import { IS_ALLOW_ANONYMOUS } from "../decorators/allowAnonymous.decorator";
+import { InvalidTokenException, InvalidTokenReason } from "@/modules/sessions/exceptions/invalidToken.exception.js";
+import { SessionService } from "@/modules/sessions/services/session.service.js";
+import { IS_ALLOW_ANONYMOUS } from "../decorators/allowAnonymous.decorator.js";
 import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
-import { IS_OPTIONAL_AUTH } from "../decorators/optionalAuth.decorator";
-import { UserEntity } from "src/modules/users/user.entity";
+import { IS_OPTIONAL_AUTH } from "../decorators/optionalAuth.decorator.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
 import { Reflector } from "@nestjs/core";
 import { Request } from "express";
 

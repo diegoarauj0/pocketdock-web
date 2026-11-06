@@ -1,4 +1,4 @@
-import { BaseException, BaseExceptionCode } from "./base.exception";
+import { BaseException, BaseExceptionCode } from "./base.exception.js";
 import { ValidationError } from "class-validator";
 import { HttpStatus } from "@nestjs/common";
 

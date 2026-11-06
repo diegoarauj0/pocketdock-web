@@ -1,6 +1,6 @@
-import { ApiInvalidSessionResponse } from "src/common/decorators/swagger/invalidSession.decorator";
-import { ApiRateLimitExceededResponse } from "src/common/decorators/swagger/rateLimitExceeded.decorator";
-import { ApiInvalidTokenResponse } from "src/common/decorators/swagger/invalidToken.decorator";
+import { ApiInvalidSessionResponse } from "@/common/decorators/swagger/invalidSession.decorator.js";
+import { ApiRateLimitExceededResponse } from "@/common/decorators/swagger/rateLimitExceeded.decorator.js";
+import { ApiInvalidTokenResponse } from "@/common/decorators/swagger/invalidToken.decorator.js";
 import { ApiBearerAuth, ApiOkResponse, ApiOperation } from "@nestjs/swagger";
 import { Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query } from "@nestjs/common";
 import {
@@ -8,23 +8,23 @@ import {
   AdminInstanceListResponseDto,
   AdminInstanceResponseDto,
   AdminInstancesQueryDto,
-} from "../dtos/adminInstance.dto";
-import { AdminSessionIdParamsDto, AdminSessionListResponseDto, AdminSessionsQueryDto } from "../dtos/adminSession.dto";
+} from "../dtos/adminInstance.dto.js";
+import { AdminSessionIdParamsDto, AdminSessionListResponseDto, AdminSessionsQueryDto } from "../dtos/adminSession.dto.js";
 import {
   AdminUserIdParamsDto,
   AdminUserListResponseDto,
   AdminUserResponseDto,
   AdminUsersQueryDto,
-} from "../dtos/adminUser.dto";
-import { SuccessResponseDto } from "src/common/dtos/successResponse.dto";
-import { AdminOnly } from "src/modules/auth/decorators/adminOnly.decorator";
-import { PublicUserResponseDto } from "src/modules/users/dtos/user.dto";
-import { AdminInstanceMapper } from "../adminInstance.mapper";
-import { AdminSessionMapper } from "../adminSession.mapper";
-import { AdminUserMapper } from "../adminUser.mapper";
-import { UserMapper } from "src/modules/users/user.mapper";
-import { ADMIN_CONSTANT } from "../admin.constant";
-import { AdminService } from "../services/admin.service";
+} from "../dtos/adminUser.dto.js";
+import { SuccessResponseDto } from "@/common/dtos/successResponse.dto.js";
+import { AdminOnly } from "@/modules/auth/decorators/adminOnly.decorator.js";
+import { PublicUserResponseDto } from "@/modules/users/dtos/user.dto.js";
+import { AdminInstanceMapper } from "../adminInstance.mapper.js";
+import { AdminSessionMapper } from "../adminSession.mapper.js";
+import { AdminUserMapper } from "../adminUser.mapper.js";
+import { UserMapper } from "@/modules/users/user.mapper.js";
+import { ADMIN_CONSTANT } from "../admin.constant.js";
+import { AdminService } from "../services/admin.service.js";
 import { Throttle } from "@nestjs/throttler";
 
 @AdminOnly()

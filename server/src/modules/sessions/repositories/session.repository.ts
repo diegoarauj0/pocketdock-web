@@ -1,5 +1,5 @@
 import { Repository, DeleteResult, EntityManager, LessThan, UpdateResult } from "typeorm";
-import { SessionEntity, SessionRevokeType } from "../session.entity";
+import { SessionEntity, SessionRevokeType } from "../session.entity.js";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Injectable } from "@nestjs/common";
 

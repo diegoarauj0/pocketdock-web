@@ -1,6 +1,6 @@
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { INestApplication, Logger } from "@nestjs/common";
-import { env } from "./env";
+import { env } from "./env.js";
 
 export function setupSwagger(app: INestApplication<any>) {
   if (env.NODE_ENV !== "production") {

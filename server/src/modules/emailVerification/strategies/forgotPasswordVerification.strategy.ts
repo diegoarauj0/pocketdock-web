@@ -1,6 +1,6 @@
-import { UsersService } from "src/modules/users/services/users.service";
-import { EmailVerificationType } from "../emailVerification.entity";
-import { InterfaceBaseVerificationStrategy } from "./base.strategy";
+import { UsersService } from "@/modules/users/services/users.service.js";
+import { EmailVerificationType } from "../emailVerification.entity.js";
+import { InterfaceBaseVerificationStrategy } from "./base.strategy.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()
@@ -9,7 +9,7 @@ export class ForgotPasswordVerificationStrategy implements InterfaceBaseVerifica
 
   constructor(private readonly usersService: UsersService) {}
 
-  public async execute(_, userId: string, payload: { hash: string }): Promise<void> {
+  public async execute(_: any, userId: string, payload: { hash: string }): Promise<void> {
     await this.usersService.updateHash(userId, payload.hash);
   }
 }

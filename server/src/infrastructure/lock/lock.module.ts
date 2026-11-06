@@ -1,4 +1,4 @@
-import { LockService } from "./services/lock.service";
+import { LockService } from "./services/lock.service.js";
 import { Module } from "@nestjs/common";
 
 @Module({

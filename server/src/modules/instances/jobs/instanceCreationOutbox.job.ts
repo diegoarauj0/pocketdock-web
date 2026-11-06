@@ -1,15 +1,15 @@
-import { ContainerErrorReason, InstanceContainerException } from "../exceptions/instanceContainer.exception";
-import { DockerContainerService } from "src/infrastructure/docker/services/dockerContainer.service";
-import { OutboxEventEntity, OutboxEventStatus } from "src/infrastructure/outbox/outboxEvent.entity";
-import { OutboxEventService } from "src/infrastructure/outbox/services/outboxEvent.service";
-import { InstancesService } from "../services/instances.service";
-import { INSTANCE_CONSTANT } from "../instance.constant";
+import { ContainerErrorReason, InstanceContainerException } from "../exceptions/instanceContainer.exception.js";
+import { DockerContainerService } from "@/infrastructure/docker/services/dockerContainer.service.js";
+import { OutboxEventEntity, OutboxEventStatus } from "@/infrastructure/outbox/outboxEvent.entity.js";
+import { OutboxEventService } from "@/infrastructure/outbox/services/outboxEvent.service.js";
+import { InstancesService } from "../services/instances.service.js";
+import { INSTANCE_CONSTANT } from "../instance.constant.js";
 import { Injectable, Logger } from "@nestjs/common";
-import { InstanceStatus } from "../instance.entity";
+import { InstanceStatus } from "../instance.entity.js";
 import { setTimeout } from "node:timers/promises";
 import { OnEvent } from "@nestjs/event-emitter";
 import { Cron, CronExpression } from "@nestjs/schedule";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 interface InterfacePayload {
   instanceId: string;
@@ -71,6 +71,9 @@ export class InstanceCreationOutboxJob {
       const hostConfig = {
         Memory: env.MAX_MEMORY_IN_MB * 1024 * 1024,
         NanoCpus: env.MAX_NANO_CPUS,
+        CapDrop: ["ALL"],
+        SecurityOpt: ["no-new-privileges:true"],
+        PidsLimit: 256,
       };
 
       const networkingConfig = {

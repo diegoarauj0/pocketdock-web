@@ -1,5 +1,5 @@
-import { InterfaceBaseOAuthStrategy, OAuthStrategyID } from "./strategies/base.strategy";
-import { GoogleOAuthStrategy } from "./strategies/google.strategy";
+import { InterfaceBaseOAuthStrategy, OAuthStrategyID } from "./strategies/base.strategy.js";
+import { GoogleOAuthStrategy } from "./strategies/google.strategy.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()

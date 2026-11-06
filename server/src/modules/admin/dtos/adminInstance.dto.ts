@@ -1,7 +1,7 @@
 import { IsInt, IsNotEmpty, IsOptional, IsString, IsUUID, Max, Min } from "class-validator";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { AdminUserSummaryResponseDto } from "./adminUserSummary.dto";
-import { InstanceEntity, InstanceStatus } from "src/modules/instances/instance.entity";
+import { AdminUserSummaryResponseDto } from "./adminUserSummary.dto.js";
+import { InstanceEntity, InstanceStatus } from "@/modules/instances/instance.entity.js";
 import { Type } from "class-transformer";
 
 export class AdminInstanceIdParamsDto {

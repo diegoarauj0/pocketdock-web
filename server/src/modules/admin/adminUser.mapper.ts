@@ -1,6 +1,6 @@
-import { AdminUserResponseDto } from "./dtos/adminUser.dto";
-import { maskEmail } from "./helpers/maskEmail.helper";
-import { UserEntity } from "src/modules/users/user.entity";
+import { AdminUserResponseDto } from "./dtos/adminUser.dto.js";
+import { maskEmail } from "./helpers/maskEmail.helper.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
 
 export class AdminUserMapper {
   public static toResponse(user: UserEntity): AdminUserResponseDto {

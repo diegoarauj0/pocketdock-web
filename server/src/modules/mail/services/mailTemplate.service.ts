@@ -9,7 +9,7 @@ type TemplateDelegate = ReturnType<typeof handlebars.compile>;
 
 @Injectable()
 export class MailTemplateService {
-  private readonly templatesPath = path.join(__dirname, "..", "templates");
+  private readonly templatesPath = path.join(import.meta.dirname, "..", "templates");
 
   private readonly compiledTemplates = new Map<TemplateMail, TemplateDelegate>();
 

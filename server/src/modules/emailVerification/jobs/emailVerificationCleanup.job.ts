@@ -1,4 +1,4 @@
-import { EmailVerificationService } from "../services/emailVerification.service";
+import { EmailVerificationService } from "../services/emailVerification.service.js";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { Injectable, Logger } from "@nestjs/common";
 

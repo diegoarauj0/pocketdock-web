@@ -1,7 +1,7 @@
-import { DockerContainerService } from "src/infrastructure/docker/services/dockerContainer.service";
-import { OutboxEventEntity, OutboxEventStatus } from "src/infrastructure/outbox/outboxEvent.entity";
-import { OutboxEventService } from "src/infrastructure/outbox/services/outboxEvent.service";
-import { INSTANCE_CONSTANT } from "../instance.constant";
+import { DockerContainerService } from "@/infrastructure/docker/services/dockerContainer.service.js";
+import { OutboxEventEntity, OutboxEventStatus } from "@/infrastructure/outbox/outboxEvent.entity.js";
+import { OutboxEventService } from "@/infrastructure/outbox/services/outboxEvent.service.js";
+import { INSTANCE_CONSTANT } from "../instance.constant.js";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { Injectable, Logger } from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";

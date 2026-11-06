@@ -1,8 +1,8 @@
-import { DockerProvisionerService } from "./services/dockerProvisioner.service";
-import { DockerContainerService } from "./services/dockerContainer.service";
-import { DockerNetworkService } from "./services/dockerNetwork.service";
-import { DockerImageService } from "./services/dockerImage.service";
-import { DockerService } from "./services/docker.service";
+import { DockerProvisionerService } from "./services/dockerProvisioner.service.js";
+import { DockerContainerService } from "./services/dockerContainer.service.js";
+import { DockerNetworkService } from "./services/dockerNetwork.service.js";
+import { DockerImageService } from "./services/dockerImage.service.js";
+import { DockerService } from "./services/docker.service.js";
 import { Module } from "@nestjs/common";
 
 @Module({

@@ -1,10 +1,10 @@
-import { UserNotFoundException } from "src/modules/users/exceptions/userNotFoundException.exception";
-import { SessionService } from "src/modules/sessions/services/session.service";
-import { InstancesService } from "src/modules/instances/services/instances.service";
-import { InstanceEntity } from "src/modules/instances/instance.entity";
-import { UsersService } from "src/modules/users/services/users.service";
-import { SessionEntity, SessionRevokeType } from "src/modules/sessions/session.entity";
-import { UserEntity } from "src/modules/users/user.entity";
+import { UserNotFoundException } from "@/modules/users/exceptions/userNotFoundException.exception.js";
+import { SessionService } from "@/modules/sessions/services/session.service.js";
+import { InstancesService } from "@/modules/instances/services/instances.service.js";
+import { InstanceEntity } from "@/modules/instances/instance.entity.js";
+import { UsersService } from "@/modules/users/services/users.service.js";
+import { SessionEntity, SessionRevokeType } from "@/modules/sessions/session.entity.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()

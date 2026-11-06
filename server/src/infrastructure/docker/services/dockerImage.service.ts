@@ -1,6 +1,6 @@
-import { InterfaceBuildImageOptions } from "../docker.type";
-import { isNotFoundError } from "../docker.util";
-import { DockerService } from "./docker.service";
+import { InterfaceBuildImageOptions } from "../docker.type.js";
+import { isNotFoundError } from "../docker.util.js";
+import { DockerService } from "./docker.service.js";
 import { Injectable } from "@nestjs/common";
 import type Docker from "dockerode";
 import tar from "tar-fs";

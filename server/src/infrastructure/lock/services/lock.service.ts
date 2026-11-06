@@ -1,9 +1,9 @@
 import type { OnApplicationShutdown, OnModuleDestroy } from "@nestjs/common";
-import { LOCK_CONSTANT } from "src/infrastructure/lock/lock.constant";
+import { LOCK_CONSTANT } from "@/infrastructure/lock/lock.constant.js";
 import { Injectable, Logger } from "@nestjs/common";
 import type { QueryRunner } from "typeorm";
 import { DataSource } from "typeorm";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 export type LockAcquireFailureReason = "LOCKED" | "ALREADY_HELD" | "INVALID_RESOURCE" | "INVALID_TIMEOUT" | "ERROR";
 

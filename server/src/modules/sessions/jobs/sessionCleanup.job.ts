@@ -1,4 +1,4 @@
-import { SessionService } from "../services/session.service";
+import { SessionService } from "../services/session.service.js";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { Injectable, Logger } from "@nestjs/common";
 

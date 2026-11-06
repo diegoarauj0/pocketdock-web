@@ -1,5 +1,5 @@
-import { MailTemplateService, TemplateMail } from "./mailTemplate.service";
-import { MailStrategyRegistry } from "../mailStrategy.registry";
+import { MailTemplateService, TemplateMail } from "./mailTemplate.service.js";
+import { MailStrategyRegistry } from "../mailStrategy.registry.js";
 import { Injectable } from "@nestjs/common";
 
 interface InterfaceSendProps {

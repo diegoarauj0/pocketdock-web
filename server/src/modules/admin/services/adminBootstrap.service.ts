@@ -1,7 +1,7 @@
-import { UserNotFoundException } from "src/modules/users/exceptions/userNotFoundException.exception";
+import { UserNotFoundException } from "@/modules/users/exceptions/userNotFoundException.exception.js";
 import { Injectable, Logger, OnApplicationBootstrap } from "@nestjs/common";
-import { UsersService } from "src/modules/users/services/users.service";
-import { env } from "src/config/env";
+import { UsersService } from "@/modules/users/services/users.service.js";
+import { env } from "@/config/env.js";
 
 @Injectable()
 export class AdminBootstrapService implements OnApplicationBootstrap {

@@ -1,7 +1,7 @@
-import { EMAIL_VERIFICATION_CONSTANT } from "src/modules/emailVerification/emailVerification.constant";
+import { EMAIL_VERIFICATION_CONSTANT } from "@/modules/emailVerification/emailVerification.constant.js";
 import { IsEmail, IsNotEmpty, IsString, MaxLength, MinLength } from "class-validator";
-import { PASSWORD_CONSTANT } from "src/common/password.constant";
-import { USER_CONSTANT } from "src/modules/users/user.constant";
+import { PASSWORD_CONSTANT } from "@/common/password.constant.js";
+import { USER_CONSTANT } from "@/modules/users/user.constant.js";
 import { ApiProperty } from "@nestjs/swagger";
 
 export class EmailAndPasswordDto {

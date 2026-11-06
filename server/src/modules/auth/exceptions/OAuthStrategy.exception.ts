@@ -1,5 +1,5 @@
-import { BaseException, BaseExceptionCode } from "src/common/exceptions/base.exception";
-import { OAuthStrategyID } from "../strategies/base.strategy";
+import { BaseException, BaseExceptionCode } from "@/common/exceptions/base.exception.js";
+import { OAuthStrategyID } from "../strategies/base.strategy.js";
 import { HttpStatus } from "@nestjs/common";
 
 export enum OAuthStrategyErrorReason {

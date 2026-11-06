@@ -1,4 +1,4 @@
-import { OutboxEventEntity, OutboxEventStatus } from "../outboxEvent.entity";
+import { OutboxEventEntity, OutboxEventStatus } from "../outboxEvent.entity.js";
 import { InjectRepository } from "@nestjs/typeorm";
 import { DataSource, Repository } from "typeorm";
 import { Injectable } from "@nestjs/common";

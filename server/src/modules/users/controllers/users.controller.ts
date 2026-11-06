@@ -1,16 +1,16 @@
-import { ApiInvalidSessionResponse } from "src/common/decorators/swagger/invalidSession.decorator";
-import { ApiRateLimitExceededResponse } from "src/common/decorators/swagger/rateLimitExceeded.decorator";
-import { ApiInvalidTokenResponse } from "src/common/decorators/swagger/invalidToken.decorator";
+import { ApiInvalidSessionResponse } from "@/common/decorators/swagger/invalidSession.decorator.js";
+import { ApiRateLimitExceededResponse } from "@/common/decorators/swagger/rateLimitExceeded.decorator.js";
+import { ApiInvalidTokenResponse } from "@/common/decorators/swagger/invalidToken.decorator.js";
 import { ApiBearerAuth, ApiOkResponse, ApiOperation } from "@nestjs/swagger";
 import { Controller, Delete, HttpCode, HttpStatus } from "@nestjs/common";
-import { SuccessResponseDto } from "src/common/dtos/successResponse.dto";
-import { Session } from "src/modules/auth/decorators/session.decorator";
-import { UsersService } from "../services/users.service";
-import { UserMapper } from "../user.mapper";
-import { UserEntity } from "../user.entity";
-import { USER_CONSTANT } from "../user.constant";
+import { SuccessResponseDto } from "@/common/dtos/successResponse.dto.js";
+import { Session } from "@/modules/auth/decorators/session.decorator.js";
+import { UsersService } from "../services/users.service.js";
+import { UserMapper } from "../user.mapper.js";
+import { UserEntity } from "../user.entity.js";
+import { USER_CONSTANT } from "../user.constant.js";
 import { Throttle } from "@nestjs/throttler";
-import * as DTOs from "../dtos/user.dto";
+import * as DTOs from "../dtos/user.dto.js";
 
 @Controller("api/users")
 export class UsersController {

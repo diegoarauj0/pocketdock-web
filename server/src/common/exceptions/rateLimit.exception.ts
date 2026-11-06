@@ -1,4 +1,4 @@
-import { BaseException, BaseExceptionCode } from "./base.exception";
+import { BaseException, BaseExceptionCode } from "./base.exception.js";
 import { HttpStatus } from "@nestjs/common";
 
 export class RateLimitException extends BaseException<{ limit: number; ttl: number }> {
