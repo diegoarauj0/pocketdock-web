@@ -41,6 +41,7 @@
 - [Variáveis de ambiente](#-variáveis-de-ambiente)
 - [Avisos importantes](#-avisos-importantes)
 - [Executando o PocketDock](#️-executando-o-pocketdock)
+- [Administração](#️-administração)
 - [Recursos](#-recursos)
 - [Licença](#-licença)
 
@@ -48,7 +49,9 @@
 
 PocketDock é uma plataforma web que permite criar e gerenciar, em poucos segundos, instâncias [PocketBase](https://github.com/pocketbase/pocketbase) isoladas e sob demanda. Após se cadastrar, cada usuário pode provisionar seus próprios ambientes PocketBase rodando em containers Docker, sem precisar se preocupar com infraestrutura ou configuração manual.
 
-Cada instância é provisionada com superuser criado automaticamente, um subdomínio exclusivo e limites de CPU e memória, além de permitir acompanhar o consumo de recursos em tempo real.
+Cada instância é provisionada com superuser criado automaticamente, um subdomínio exclusivo e limites de CPU, memória e quantidade por usuário, além de permitir acompanhar o consumo de recursos em tempo real. O provisionamento e a remoção são assíncronos, com retentativas automáticas e status acompanhável pela interface.
+
+A plataforma também conta com autenticação completa, painel administrativo, configurações de interface e segurança, limitação de requisições e limpeza automática de dados expirados.
 
 ## 🖥️ Tecnologias
 
@@ -57,9 +60,12 @@ Cada instância é provisionada com superuser criado automaticamente, um subdom�
 | 🌐 **NestJS** | Framework utilizado para criar o backend da aplicação. |
 | ⚛️ **React** | Biblioteca utilizada para criar o frontend da aplicação. |
 | ⚡ **Vite** | Build tool utilizada para compilar e servir o frontend. |
-| 🐘 **PostgreSQL** | Banco de dados relacional utilizado para persistir usuários, sessões e instâncias. |
+| 🐘 **PostgreSQL** | Banco de dados relacional utilizado para persistir usuários, sessões e instâncias. Também é usado para locks distribuídos e para o padrão *outbox*. |
 | 🐳 **Docker** | Utilizado para provisionar e isolar os containers das instâncias PocketBase. |
 | 🔀 **Traefik** | Reverse proxy que roteia cada instância para o seu subdomínio. O servidor não controla nem resolve os domínios: ele apenas adiciona os *labels* de roteamento aos containers e o Traefik descobre e roteia automaticamente por conta própria. |
+| 🧩 **TypeORM** | ORM utilizado para acesso e migrações do banco de dados. |
+| 🛡️ **Zod** | Validação e tipagem das variáveis de ambiente do servidor. |
+| 🌍 **i18next** | Internacionalização do cliente, com suporte a `pt-BR` e `en`. |
 | 🟦 **TypeScript** | Linguagem utilizada em toda a aplicação, adicionando tipagem estática e facilitando a manutenção. |
 
 ## 🏗️ Arquitetura
@@ -72,6 +78,8 @@ O projeto é dividido em duas aplicações principais e uma série de serviços 
 | 🌐 **server** | Backend em NestJS, responsável pela API e pelo gerenciamento dos containers. |
 | 🐘 **database** | PostgreSQL, utilizado como banco de dados da aplicação. |
 | 🔀 **traefik** | Reverse proxy que roteia as requisições para cada instância PocketBase. Ele descobre os containers pelos *labels* e resolve os subdomínios automaticamente, sem nenhuma intervenção do servidor. |
+
+O backend também utiliza o PostgreSQL para **locks distribuídos** — evitando operações concorrentes na mesma instância ou criação acima do limite por usuário — e para o padrão **outbox**, que processa a criação e a remoção dos containers com retentativas automáticas e mantém o status de cada instância.
 
 ## ✅ Pré-requisitos
 
@@ -123,43 +131,49 @@ As variáveis de ambiente são definidas no arquivo `.env` na raiz do projeto. E
 
 O arquivo `.env.example` contém valores de exemplo e alguns valores públicos que podem ser expostos sem problemas.
 
-Algumas variáveis possuem **valores padrão**, enquanto outras são **obrigatórias** para que o servidor funcione corretamente.
+Algumas variáveis possuem **valores padrão**, enquanto outras são **obrigatórias** para que o servidor funcione corretamente. Em produção, recomenda-se definir explicitamente as variáveis de infraestrutura, domínio e `SECRET` — este último evita que as sessões sejam invalidadas a cada reinício do servidor.
 
 ### Server
 
-| Variável | Obrigatória | Descrição | Exemplo |
+| Variável | Obrigatória | Padrão | Descrição |
 | --- | --- | --- | --- |
-| `PORT` | Não | Porta em que a aplicação será iniciada. | `3000` |
-| `NODE_ENV` | Não | Ambiente de execução da aplicação. | `development` |
-| `SECRET` | Sim | Segredo utilizado para assinar os tokens JWT. | `your-secret-key` |
-| `CORS_ORIGIN` | Sim | Origem permitida para as requisições CORS. | `http://localhost:5173` |
-| `MAIL_STRATEGY_ID` | Sim | Estratégia de envio de e-mail: `LOCAL` (logs) ou `RESEND` (API). | `LOCAL` |
-| `RESEND_FROM` | Não | Remetente dos e-mails enviados via Resend. | `onboarding@resend.dev` |
-| `RESEND_API_KEY` | Não | Chave da API do Resend. Obrigatória se `MAIL_STRATEGY_ID` for `RESEND`. | `re_xxxxx` |
-| `POSTGRES_HOST` | Sim | Host do servidor PostgreSQL. | `localhost` |
-| `POSTGRES_PORT` | Sim | Porta do servidor PostgreSQL. | `5432` |
-| `POSTGRES_USER` | Sim | Usuário do PostgreSQL. | `admin` |
-| `POSTGRES_PASSWORD` | Sim | Senha do usuário do PostgreSQL. | `admin` |
-| `POSTGRES_DB` | Sim | Nome do banco de dados. | `pocketdock` |
-| `OAUTH_SUCCESS_REDIRECT_URL` | Sim | URL de redirecionamento após o login via OAuth. | `http://localhost:5173/auth/oauthCallback` |
-| `GOOGLE_OAUTH_CLIENT_ID` | Não | Client ID da API do Google OAuth. | `xxxxx` |
-| `GOOGLE_OAUTH_CLIENT_SECRET` | Não | Client Secret da API do Google OAuth. | `xxxxx` |
-| `GOOGLE_OAUTH_REDIRECT_URI` | Não | URI de redirecionamento do Google OAuth. | `http://localhost:3000/api/oauth/google/callback` |
-| `LOG_CONTEXTS` | Não | Contextos de log habilitados. | `log,error` |
-| `DOCKER_HOST` | Sim | Endereço do daemon do Docker utilizado para gerenciar os containers. | `unix:///var/run/docker.sock` |
-| `MAX_MEMORY_IN_MB` | Não | Limite de memória de cada instância, em MB. | `512` |
-| `MAX_NANO_CPUS` | Não | Limite de CPU de cada instância, em nano CPUs. | `1000000000` |
-| `MAX_INSTANCES_PER_USER` | Não | Número máximo de instâncias que cada usuário pode criar. | `3` |
-| `INSTANCE_DOMAIN` | Sim | Domínio base utilizado para os subdomínios das instâncias, Ex.: `<id>.localhost`. | `localhost` |
-| `INSTANCE_PROTOCOL` | Sim | Protocolo utilizado na URL pública das instâncias. | `http` |
+| `PORT` | Não | `3000` | Porta em que a aplicação será iniciada. |
+| `NODE_ENV` | Não | `development` | Ambiente de execução (`development` ou `production`). |
+| `SECRET` | Não | aleatório | Segredo utilizado para assinar os tokens JWT. Recomendado em produção para manter as sessões válidas após reinícios. |
+| `CORS_ORIGIN` | Não | `http://localhost:5173` | Origem permitida para as requisições CORS. |
+| `TRUST_PROXY` | Não | `false` | Habilita o *trust proxy* quando a API está atrás de um proxy reverso. |
+| `MAIL_STRATEGY_ID` | Não | `LOCAL` | Estratégia de envio de e-mail: `LOCAL` (logs) ou `RESEND` (API). |
+| `RESEND_FROM` | Não | `onboarding@resend.dev` | Remetente dos e-mails enviados via Resend. |
+| `RESEND_API_KEY` | Não | — | Chave da API do Resend. Obrigatória se `MAIL_STRATEGY_ID` for `RESEND`. |
+| `POSTGRES_HOST` | Não | `localhost` | Host do servidor PostgreSQL. |
+| `POSTGRES_PORT` | Não | `5432` | Porta do servidor PostgreSQL. |
+| `POSTGRES_USER` | Não | `pocketdock` | Usuário do PostgreSQL. |
+| `POSTGRES_PASSWORD` | Sim | — | Senha do usuário do PostgreSQL. |
+| `POSTGRES_DB` | Não | `pocketdock` | Nome do banco de dados. |
+| `OAUTH_SUCCESS_REDIRECT_URL` | Não | `http://localhost:5173` | URL de redirecionamento após o login via OAuth. |
+| `GOOGLE_OAUTH_CLIENT_ID` | Não | — | Client ID da API do Google OAuth. |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | Não | — | Client Secret da API do Google OAuth. |
+| `GOOGLE_OAUTH_REDIRECT_URI` | Não | — | URI de redirecionamento do Google OAuth. |
+| `LOG_CONTEXTS` | Não | `log,error` | Contextos de log habilitados. |
+| `LOCK_DEFAULT_TIMEOUT_MS` | Não | `30000` | Timeout padrão dos locks distribuídos, em milissegundos. |
+| `DOCKER_HOST` | Não | `unix:///var/run/docker.sock` | Endereço do daemon do Docker utilizado para gerenciar os containers. |
+| `MAX_MEMORY_IN_MB` | Não | `512` | Limite de memória de cada instância, em MB. |
+| `MAX_NANO_CPUS` | Não | `1000000000` | Limite de CPU de cada instância, em nano CPUs. |
+| `MAX_INSTANCES_PER_USER` | Não | `3` | Número máximo de instâncias que cada usuário pode criar. |
+| `INSTANCE_DOMAIN` | Não | `localhost` | Domínio base utilizado para os subdomínios das instâncias, Ex.: `<id>.localhost`. |
+| `INSTANCE_PROTOCOL` | Não | `http` (dev) / `https` (prod) | Protocolo utilizado na URL pública das instâncias. |
+| `INSTANCE_DATA_DIR` | Não | `instances` | Diretório onde os dados de cada instância são persistidos. Em produção deve apontar para um caminho absoluto acessível pelo host. |
+| `BOOTSTRAP_ADMIN_EMAIL` | Não | — | Lista de e-mails separada por vírgulas que serão promovidos a administradores na inicialização. |
+| `OBSERVE_APP_KEY` | Não | — | Chave de integração com o NestJS Observe. |
+| `OBSERVE_APP_SECRET` | Não | — | Segredo de integração com o NestJS Observe. |
 
 ### Client
 
 O cliente utiliza a variável `VITE_API_URL`, definida no arquivo `.env` da raiz do projeto, para saber qual é a URL da API em tempo de build.
 
-| Variável | Obrigatória | Descrição | Exemplo |
+| Variável | Obrigatória | Padrão | Descrição |
 | --- | --- | --- | --- |
-| `VITE_API_URL` | Sim | URL base da API do servidor. | `http://localhost:3000` |
+| `VITE_API_URL` | Não | `http://localhost:3000` | URL base da API do servidor. |
 
 ## ⚠️ Avisos importantes
 
@@ -168,6 +182,12 @@ Antes de iniciar o servidor, tenha em mente os seguintes comportamentos:
 - **🖼️ Imagem do PocketBase:** Ao inicializar, o backend verifica se a imagem `pocketdock/pocketbase` existe localmente. Caso ela não exista, o servidor faz o **build da imagem automaticamente**, o que pode levar alguns minutos na primeira execução. Esse build é feito apenas uma vez — nas inicializações seguintes, a imagem já existente é reaproveitada.
 
 - **🌐 Rede dos containers:** Ao inicializar, o backend também verifica se a rede Docker `pocketdock-instances` existe. Caso não exista, ela é **criada automaticamente**. A rede é compartilhada entre todas as instâncias PocketBase e com o Traefik, permitindo o roteamento dos subdomínios.
+
+- **⏳ Provisionamento assíncrono:** Ao criar uma instância, ela entra no status `pending` e o container é criado em segundo plano pelo padrão *outbox*, com retentativas automáticas. Esse processo pode levar alguns minutos. Se a criação falhar, a instância fica com status `failed` e pode ser removida para tentar novamente.
+
+- **🔢 Limite de instâncias:** Cada usuário pode criar no máximo `MAX_INSTANCES_PER_USER` instâncias (padrão `3`). O limite é validado com lock distribuído para impedir que requisições concorrentes ultrapassem o valor configurado.
+
+- **🔒 Isolamento dos containers:** As instâncias rodam com limites de CPU e memória, remoção de capabilities, `no-new-privileges` e limite de processos (`PidsLimit`).
 
 - **🔀 Domínios e Traefik:** O servidor **não controla nem mexe nos domínios**. Ao criar uma instância, ele apenas adiciona os *labels* do Traefik no container (host do subdomínio, porta interna etc.). Quem resolve o roteamento é o próprio Traefik, que descobre os containers via Docker e encaminha as requisições de cada subdomínio para a instância correta — de forma 100% autônoma.
 
@@ -246,18 +266,39 @@ Por padrão, após a inicialização:
 - A **API** ficará disponível em `http://localhost:3000`.
 - O **PostgreSQL** ficará disponível na porta `5432`.
 - O **Traefik** (dashboard) ficará disponível em `http://localhost:8080` (apenas no ambiente de desenvolvimento).
+- A documentação interativa da API (**Swagger**) ficará disponível em `http://localhost:3000/api/docs` (apenas no ambiente de desenvolvimento).
+
+## 🛠️ Administração
+
+Para conceder acesso administrativo, defina `BOOTSTRAP_ADMIN_EMAIL` com uma lista de e-mails separada por vírgulas. Na inicialização, usuários já cadastrados com esses e-mails são promovidos a administradores; novos cadastros com esses e-mails já são criados com acesso administrativo.
+
+O painel administrativo permite:
+
+- listar, buscar, promover e despromover usuários;
+- excluir usuários e todas as suas instâncias;
+- listar e excluir instâncias de qualquer usuário;
+- listar e revogar sessões individuais ou todas as sessões de um usuário.
+
+O último administrador não pode ser removido nem despromovido.
 
 ## 🔎 Recursos
 
 | Recurso | Descrição |
 | --- | --- |
 | 🔐 **Autenticação** | Cadastro e login com e-mail e senha, verificação de e-mail, recuperação de senha e login via Google OAuth. |
+| 🍪 **Sessões seguras** | Access token JWT de curta duração e refresh token em cookie `httpOnly`, com rotação, revogação individual e revogação em massa. |
 | 📦 **Instâncias PocketBase** | Criação de instâncias isoladas sob demanda, com imagem própria (`pocketdock/pocketbase`). |
 | 👤 **Superuser automático** | Superuser criado automaticamente em cada instância, usando o e-mail do usuário. |
 | 🌐 **Subdomínios próprios** | Cada instância recebe um subdomínio exclusivo (`<id>.exemplo.com`), roteado pelo Traefik. |
-| 🚦 **Limites de recursos** | Limite de CPU e memória aplicado em cada container. |
+| 🚦 **Limites de recursos** | Limite de CPU, memória e quantidade de instâncias por usuário (`MAX_INSTANCES_PER_USER`). |
 | 📊 **Monitoramento** | Acompanhamento do uso de CPU e memória de cada instância em tempo real. |
 | ⏯️ **Gerenciamento** | Iniciar, parar e remover instâncias a qualquer momento. |
+| 🔄 **Provisionamento assíncrono** | Criação e remoção processadas via *outbox*, com retentativas e status (`pending`, `completed` e `failed`). |
+| 🔒 **Locks distribuídos** | Evitam operações concorrentes na mesma instância e criação acima do limite por usuário. |
+| 🛡️ **Rate limiting** | Limite global e limites específicos por rota para conter abusos. |
+| 🛠️ **Painel administrativo** | Gestão de usuários, instâncias e sessões, com promoção e despromoção de administradores. |
+| ⚙️ **Configurações** | Seleção de tema e idioma (`pt-BR` e `en`), logout de todas as sessões e exclusão da conta. |
+| 🧹 **Limpeza automática** | Jobs agendados para remover sessões expiradas e códigos de verificação antigos. |
 
 ## 📄 Licença
 
