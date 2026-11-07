@@ -20,6 +20,9 @@ export class DockerContainerService {
   public async createContainer(options: InterfaceCreateContainerOptions): Promise<InterfaceContainer> {
     const docker = this.dockerService.getClient();
 
+    const uid = process.getuid ? process.getuid() : 1000;
+    const gid = process.getgid ? process.getgid() : 1000;
+
     const { id } = await docker.createContainer({
       name: options.name,
       Image: options.image,
@@ -29,6 +32,7 @@ export class DockerContainerService {
       ExposedPorts: options.exposedPorts,
       HostConfig: options.hostConfig,
       NetworkingConfig: options.networkingConfig,
+      User: `${uid}:${gid}`,
     });
 
     return { id };

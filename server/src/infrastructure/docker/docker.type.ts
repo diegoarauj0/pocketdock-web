@@ -42,6 +42,23 @@ export interface InterfaceBuildImageOptions {
   buildArgs?: Record<string, string>;
 }
 
+export interface InterfaceBuildImageProgressEvent {
+  stream?: string;
+  error?: string;
+  errorDetail?: { message?: string };
+  status?: string;
+  progress?: string;
+  id?: string;
+}
+
+export interface InterfaceFollowProgressClient {
+  followProgress(
+    stream: NodeJS.ReadableStream,
+    onFinished: (error: Error | null) => void,
+    onProgress?: (event: InterfaceBuildImageProgressEvent) => void,
+  ): void;
+}
+
 interface InterfaceHostConfig {
   NanoCpus: number;
   Memory: number;

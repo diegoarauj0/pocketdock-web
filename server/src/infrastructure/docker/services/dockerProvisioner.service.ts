@@ -71,7 +71,7 @@ export class DockerProvisionerService {
     this.logger.log(`Image "${image}" does not exist. Building...`);
 
     await this.dockerImageService.buildImage({
-      context: path.join(__dirname, ".."),
+      context: path.join(import.meta.dirname, ".."),
       dockerfile: INSTANCE_CONSTANT.DOCKERFILE,
       tag: image,
       labels: {

@@ -1,4 +1,5 @@
-import { MailStrategyID } from "@/modules/mail/strategies/base.strategy.js";
+//Não utilizar @ para evitar incompatibilidade com o typeorm cli
+import { MailStrategyID } from "../modules/mail/strategies/base.strategy.js";
 import { randomBytes } from "node:crypto";
 import { config } from "dotenv";
 import path from "node:path";
@@ -30,6 +31,9 @@ const envSchema = z.object({
   MAX_NANO_CPUS: z.coerce.number().default(1000000000),
   INSTANCE_DOMAIN: z.string().default("localhost"),
   INSTANCE_PROTOCOL: z.enum(["http", "https"]).default(process.env.NODE_ENV === "production" ? "https" : "http"),
+  INSTANCE_DATA_DIR: z
+    .string()
+    .default("instances"),
   TRUST_PROXY: z
     .string()
     .optional()

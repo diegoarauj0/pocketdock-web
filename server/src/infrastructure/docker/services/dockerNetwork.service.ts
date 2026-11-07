@@ -10,7 +10,7 @@ export class DockerNetworkService {
 
     const networks = await dockerClient.listNetworks();
 
-    if (networks.some((network: any) => network.Name === name)) {
+    if (networks.some((network) => network.Name === name)) {
       return false;
     }
 

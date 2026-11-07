@@ -3,7 +3,7 @@ export const INSTANCE_CONSTANT = {
   REPOSITORY: "pocketdock/pocketbase",
   DOCKERFILE: "pocketbase.Dockerfile",
   TYPE: "pocketbase",
-  VERSION: "0.40.1",
+  VERSION: "0.41.1",
   PORT: 8080,
   NETWORK: "pocketdock-instances",
 

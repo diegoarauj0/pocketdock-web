@@ -1,4 +1,5 @@
-import { env } from "@/config/env.js";
+//Não utilizar @ para evitar incompatibilidade com o typeorm cli
+import { env } from "../../config/env.js";
 import { DataSourceOptions } from "typeorm";
 
 export default {

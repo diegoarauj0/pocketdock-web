@@ -1,12 +1,18 @@
-import { InterfaceBuildImageOptions } from "../docker.type.js";
+import {
+  InterfaceBuildImageOptions,
+  InterfaceBuildImageProgressEvent,
+  InterfaceFollowProgressClient,
+} from "../docker.type.js";
 import { isNotFoundError } from "../docker.util.js";
 import { DockerService } from "./docker.service.js";
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import type Docker from "dockerode";
 import tar from "tar-fs";
 
 @Injectable()
 export class DockerImageService {
+  private readonly logger = new Logger(DockerImageService.name);
+
   constructor(private readonly dockerService: DockerService) {}
 
   public async imageExists(name: string): Promise<boolean> {
@@ -42,6 +48,8 @@ export class DockerImageService {
 
     const contextStream = tar.pack(context) as unknown;
 
+    this.logger.log(`Building image "${tag}" using dockerfile "${dockerfile}"...`);
+
     const stream = await dockerClient.buildImage(contextStream as string, {
       buildargs: buildArgs,
       version: "2",
@@ -52,6 +60,8 @@ export class DockerImageService {
 
     await this.awaitCompleteBuildImage(stream);
 
+    this.logger.log(`Image "${tag}" built successfully.`);
+
     return this.inspectImage(tag);
   }
 
@@ -59,8 +69,14 @@ export class DockerImageService {
     return new Promise<void>((resolve, reject) => {
       const dockerClient = this.dockerService.getClient();
 
+      const followProgress = (dockerClient as unknown as InterfaceFollowProgressClient).followProgress.bind(
+        dockerClient,
+      );
+
       const handleFinished = (error: Error | null): void => {
         if (error) {
+          this.logger.error(`Image build failed: ${error.message}`, error.stack);
+
           reject(error);
           return;
         }
@@ -68,17 +84,37 @@ export class DockerImageService {
         resolve();
       };
 
-      const handleProgress = (event: { stream?: string; error?: string }): void => {
-        if (event.stream) {
-          process.stdout.write(event.stream);
+      const handleProgress = (event: InterfaceBuildImageProgressEvent): void => {
+        const errorMessage = event.errorDetail?.message ?? event.error;
+
+        if (errorMessage) {
+          this.logger.error(errorMessage.trim());
+
+          reject(new Error(errorMessage.trim()));
+          return;
         }
 
-        if (event.error) {
-          process.stderr.write(event.error);
+        if (event.stream) {
+          for (const line of event.stream.split("\n")) {
+            const message = line.trim();
+
+            if (message) {
+              this.logger.log(message);
+            }
+          }
+
+          return;
+        }
+
+        if (event.status) {
+          const id = event.id ? `${event.id}: ` : "";
+          const progress = event.progress ? ` ${event.progress}` : "";
+
+          this.logger.log(`${id}${event.status}${progress}`.trim());
         }
       };
 
-      dockerClient.modem.followProgress(stream, handleFinished, handleProgress);
+      followProgress(stream, handleFinished, handleProgress);
     });
   }
 

@@ -1,4 +1,4 @@
-import { OutboxEventEntity, OutboxEventStatus } from "../outboxEvent.entity.js";
+import { OutboxEventEntity, OutboxEventStatus } from "../entities/outboxEvent.entity.js";
 import { InjectRepository } from "@nestjs/typeorm";
 import { DataSource, Repository } from "typeorm";
 import { Injectable } from "@nestjs/common";
@@ -56,7 +56,7 @@ export class OutboxEventRepository {
     return this.dataSource.transaction(async (manager) => {
       const results = await manager.query<OutboxEventEntity[] | undefined>(
         `SELECT * FROM outbox_events WHERE
-        "type" = $1 AND ("status" IN ($2, $3) OR "status" = $4 AND "updatedAt" >= NOW() - INTERVAL '5 minutes' )
+        "type" = $1 AND ("status" IN ($2, $3) OR "status" = $4 AND "updatedAt" <= NOW() - INTERVAL '5 minutes' )
         FOR UPDATE SKIP LOCKED LIMIT 1`,
         [type, OutboxEventStatus.PENDING, OutboxEventStatus.FAILED, OutboxEventStatus.PROCESSING],
       );

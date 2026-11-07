@@ -45,8 +45,14 @@ services:
       INSTANCE_DOMAIN: app.example.com
       # Protocol used to build the public instance URLs
       INSTANCE_PROTOCOL: https
+      # Host directory with the instance data. It is mounted at the same
+      # absolute path inside the container so Docker can bind it into the
+      # instance containers and the server can remove the folders.
+      INSTANCE_DATA_DIR: ${INSTANCE_DATA_HOST_DIR:-${PWD}/instances}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      # Instance data, mounted at the same host path (required for bind mounts)
+      - ${INSTANCE_DATA_HOST_DIR:-${PWD}/instances}:${INSTANCE_DATA_HOST_DIR:-${PWD}/instances}
     ports:
       - "8080:8080"
     depends_on:

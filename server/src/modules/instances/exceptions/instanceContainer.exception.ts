@@ -9,7 +9,6 @@ export enum ContainerErrorReason {
   OPERATION_IN_PROGRESS = "OPERATION_IN_PROGRESS",
   ALREADY_STOPPED = "ALREADY_STOPPED",
   ALREADY_RUNNING = "ALREADY_RUNNING",
-  SUPERUSER_CREATE_FAILED = "SUPERUSER_CREATE_FAILED",
 }
 
 const reasonToStatusCodeMap: Record<ContainerErrorReason, HttpStatus> = {
@@ -20,7 +19,6 @@ const reasonToStatusCodeMap: Record<ContainerErrorReason, HttpStatus> = {
   [ContainerErrorReason.OPERATION_IN_PROGRESS]: HttpStatus.CONFLICT,
   [ContainerErrorReason.ALREADY_STOPPED]: HttpStatus.CONFLICT,
   [ContainerErrorReason.ALREADY_RUNNING]: HttpStatus.CONFLICT,
-  [ContainerErrorReason.SUPERUSER_CREATE_FAILED]: HttpStatus.INTERNAL_SERVER_ERROR,
 };
 
 const reasonToMessageMap: Record<ContainerErrorReason, string> = {
@@ -37,8 +35,6 @@ const reasonToMessageMap: Record<ContainerErrorReason, string> = {
   [ContainerErrorReason.ALREADY_STOPPED]: "Instance container is already stopped.",
 
   [ContainerErrorReason.ALREADY_RUNNING]: "Instance container is already running.",
-
-  [ContainerErrorReason.SUPERUSER_CREATE_FAILED]: "Failed to create instance superuser.",
 };
 
 export class InstanceContainerException extends BaseException<{ reason: ContainerErrorReason }> {
