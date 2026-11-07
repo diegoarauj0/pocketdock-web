@@ -9,6 +9,7 @@ RUN npm ci
 
 FROM deps AS development
 COPY . .
+RUN npm run migration:run
 EXPOSE 3000
 CMD ["npm", "run", "start:dev"]
 
@@ -27,5 +28,6 @@ COPY --from=production-deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json package-lock.json ./
 COPY src/infrastructure/docker ./src/infrastructure/docker
+RUN npm run migration:run
 EXPOSE 3000
 CMD ["node", "dist/main"]
