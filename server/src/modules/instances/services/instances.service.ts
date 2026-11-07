@@ -2,6 +2,7 @@ import { InterfaceContainerCpuUsage, InterfaceContainerMemoryUsage } from "@/inf
 import { ContainerErrorReason, InstanceContainerException } from "../exceptions/instanceContainer.exception.js";
 import { OutboxEventEntity, OutboxEventStatus } from "@/infrastructure/outbox/entities/outboxEvent.entity.js";
 import { DockerContainerService } from "@/infrastructure/docker/services/dockerContainer.service.js";
+import { InstanceLimitExceededException } from "../exceptions/instanceLimitExceeded.exception.js";
 import { InstanceNotFoundException } from "../exceptions/instanceNotFoundException.exception.js";
 import { OutboxEventService } from "@/infrastructure/outbox/services/outboxEvent.service.js";
 import { LockService } from "@/infrastructure/lock/services/lock.service.js";
@@ -42,6 +43,35 @@ export class InstancesService {
   ) {}
 
   public async create(user: UserEntity): Promise<InstanceEntity> {
+    const resourceId = `${INSTANCE_CONSTANT.LOCK.USER_CREATION_RESOURCE_PREFIX}:${user.id}`;
+    const lock = await this.lockService.acquire(resourceId, INSTANCE_CONSTANT.LOCK.TIMEOUT_MS);
+
+    if (!lock.acquired) {
+      throw new InstanceContainerException(ContainerErrorReason.CREATE_IN_PROGRESS);
+    }
+
+    try {
+      await this.assertInstanceLimit(user.id);
+
+      return await this.enqueueCreation(user);
+    } finally {
+      try {
+        await this.lockService.release(resourceId);
+      } catch (error) {
+        this.logger.error(`Failed to release instance creation lock for resource "${resourceId}".`, error);
+      }
+    }
+  }
+
+  private async assertInstanceLimit(userId: string): Promise<void> {
+    const instanceCount = await this.instanceRepository.countByUserId(userId);
+
+    if (instanceCount >= env.MAX_INSTANCES_PER_USER) {
+      throw new InstanceLimitExceededException(env.MAX_INSTANCES_PER_USER);
+    }
+  }
+
+  private async enqueueCreation(user: UserEntity): Promise<InstanceEntity> {
     const id = this.cryptoService.randomUUID();
     const containerName = `${INSTANCE_CONSTANT.CONTAINER_NAME_PREFIX}-${id}`;
     const defaultPassword = this.cryptoService.randomHash();

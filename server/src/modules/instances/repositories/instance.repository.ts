@@ -25,6 +25,10 @@ export class InstanceRepository {
     return this.instanceRepository.find({ where: { userId: userId } });
   }
 
+  public countByUserId(userId: string): Promise<number> {
+    return this.instanceRepository.count({ where: { userId: userId } });
+  }
+
   public findAll(limit: number, offset: number, userId?: string): Promise<[InstanceEntity[], number]> {
     const select = {
       id: true,

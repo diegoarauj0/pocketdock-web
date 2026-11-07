@@ -29,6 +29,7 @@ export const INSTANCE_CONSTANT = {
 
   LOCK: {
     RESOURCE_PREFIX: "instance",
+    USER_CREATION_RESOURCE_PREFIX: "instance-creation-user",
     TIMEOUT_MS: 60_000,
   },
 } as const;

@@ -149,6 +149,7 @@ Algumas variáveis possuem **valores padrão**, enquanto outras são **obrigató
 | `DOCKER_HOST` | Sim | Endereço do daemon do Docker utilizado para gerenciar os containers. | `unix:///var/run/docker.sock` |
 | `MAX_MEMORY_IN_MB` | Não | Limite de memória de cada instância, em MB. | `512` |
 | `MAX_NANO_CPUS` | Não | Limite de CPU de cada instância, em nano CPUs. | `1000000000` |
+| `MAX_INSTANCES_PER_USER` | Não | Número máximo de instâncias que cada usuário pode criar. | `3` |
 | `INSTANCE_DOMAIN` | Sim | Domínio base utilizado para os subdomínios das instâncias, Ex.: `<id>.localhost`. | `localhost` |
 | `INSTANCE_PROTOCOL` | Sim | Protocolo utilizado na URL pública das instâncias. | `http` |
 

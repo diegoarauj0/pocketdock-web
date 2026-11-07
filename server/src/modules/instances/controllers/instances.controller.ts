@@ -1,5 +1,6 @@
 import { ApiInvalidSessionResponse } from "@/common/decorators/swagger/invalidSession.decorator.js";
 import { ApiRateLimitExceededResponse } from "@/common/decorators/swagger/rateLimitExceeded.decorator.js";
+import { ApiInstanceLimitExceededResponse } from "@/common/decorators/swagger/instanceLimitExceeded.decorator.js";
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiCreatedResponse } from "@nestjs/swagger";
 import { ApiInvalidTokenResponse } from "@/common/decorators/swagger/invalidToken.decorator.js";
 import { Controller, Delete, Get, HttpCode, HttpStatus, Param, Post } from "@nestjs/common";
@@ -27,6 +28,7 @@ export class InstancesController {
   @Post()
   @Throttle({ default: INSTANCE_CONSTANT.THROTTLE.CREATE })
   @ApiRateLimitExceededResponse()
+  @ApiInstanceLimitExceededResponse()
   @HttpCode(HttpStatus.CREATED)
   public async create(@Session() { user }: { user: UserEntity }) {
     const instance = await this.instancesService.create(user);

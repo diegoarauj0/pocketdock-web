@@ -29,6 +29,7 @@ const envSchema = z.object({
   DOCKER_HOST: z.string().default("unix:///var/run/docker.sock"),
   MAX_MEMORY_IN_MB: z.coerce.number().default(512),
   MAX_NANO_CPUS: z.coerce.number().default(1000000000),
+  MAX_INSTANCES_PER_USER: z.coerce.number().int().positive().default(3),
   INSTANCE_DOMAIN: z.string().default("localhost"),
   INSTANCE_PROTOCOL: z.enum(["http", "https"]).default(process.env.NODE_ENV === "production" ? "https" : "http"),
   INSTANCE_DATA_DIR: z
