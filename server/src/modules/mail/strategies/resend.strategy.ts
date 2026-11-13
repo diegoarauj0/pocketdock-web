@@ -1,6 +1,6 @@
-import { InterfaceBaseMailStrategy, InterfaceSendProps, MailStrategyID } from "./base.strategy";
+import { InterfaceBaseMailStrategy, InterfaceSendProps, MailStrategyID } from "./base.strategy.js";
 import { Injectable, OnModuleInit } from "@nestjs/common";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 import { Resend } from "resend";
 
 @Injectable()

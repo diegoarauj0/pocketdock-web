@@ -1,5 +1,5 @@
-import { AccountEntity, AccountProvider } from "../account.entity";
-import { AccountsRepository } from "../repositories/accounts.repository";
+import { AccountEntity, AccountProvider } from "../account.entity.js";
+import { AccountsRepository } from "../repositories/accounts.repository.js";
 import { Injectable } from "@nestjs/common";
 
 interface InterfaceFindByTypeAndAccountIDProps {

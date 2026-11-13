@@ -1,32 +1,32 @@
-import { ApiInvalidSessionResponse } from "src/common/decorators/swagger/invalidSession.decorator";
-import { ApiRateLimitExceededResponse } from "src/common/decorators/swagger/rateLimitExceeded.decorator";
-import { ApiInvalidTokenResponse } from "src/common/decorators/swagger/invalidToken.decorator";
+import { ApiInvalidSessionResponse } from "@/common/decorators/swagger/invalidSession.decorator.js";
+import { ApiRateLimitExceededResponse } from "@/common/decorators/swagger/rateLimitExceeded.decorator.js";
+import { ApiInvalidTokenResponse } from "@/common/decorators/swagger/invalidToken.decorator.js";
 import { ApiBearerAuth, ApiCookieAuth, ApiCreatedResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger";
-import { EmailVerificationService } from "src/modules/emailVerification/services/emailVerification.service";
-import { ApiInvalidCredentialResponse } from "src/common/decorators/swagger/invalidCredential.decorator";
-import { ApiConcurrentEmailVerificationResponse } from "src/common/decorators/swagger/concurrentEmailVerification.decorator";
-import { ApiInvalidEmailVerificationCodeResponse } from "src/common/decorators/swagger/invalidEmailVerificationCode.decorator";
-import { EmailVerificationType } from "src/modules/emailVerification/emailVerification.entity";
+import { EmailVerificationService } from "@/modules/emailVerification/services/emailVerification.service.js";
+import { ApiInvalidCredentialResponse } from "@/common/decorators/swagger/invalidCredential.decorator.js";
+import { ApiInvalidEmailVerificationCodeResponse } from "@/common/decorators/swagger/invalidEmailVerificationCode.decorator.js";
+import { EmailVerificationType } from "@/modules/emailVerification/emailVerification.entity.js";
 import { Body, Controller, Get, HttpCode, HttpStatus, Ip, Post, Res } from "@nestjs/common";
-import { ApiValidationResponse } from "src/common/decorators/swagger/validation.decorator";
-import { AcceptLanguage } from "src/common/decorators/acceptLanguage.decorator";
-import { SessionService } from "src/modules/sessions/services/session.service";
-import { SuccessResponseDto } from "src/common/dtos/successResponse.dto";
-import { AllowAnonymous } from "../decorators/allowAnonymous.decorator";
-import { SESSION_CONSTANT } from "src/modules/sessions/session.constant";
-import { PublicUserResponseDto } from "src/modules/users/dtos/user.dto";
-import { resolveLocale } from "src/modules/mail/helpers/resolveLocale";
-import { UserAgent } from "src/common/decorators/userAgent.decorator";
-import { Cookie } from "src/common/decorators/cookie.decorator";
-import { UserEntity } from "src/modules/users/user.entity";
-import { UserMapper } from "src/modules/users/user.mapper";
-import { Session } from "../decorators/session.decorator";
-import { AuthService } from "../services/auth.service";
+import { ApiValidationResponse } from "@/common/decorators/swagger/validation.decorator.js";
+import { AcceptLanguage } from "@/common/decorators/acceptLanguage.decorator.js";
+import { SessionService } from "@/modules/sessions/services/session.service.js";
+import { SessionRevokeType } from "@/modules/sessions/session.entity.js";
+import { SuccessResponseDto } from "@/common/dtos/successResponse.dto.js";
+import { AllowAnonymous } from "../decorators/allowAnonymous.decorator.js";
+import { SESSION_CONSTANT } from "@/modules/sessions/session.constant.js";
+import { PublicUserResponseDto } from "@/modules/users/dtos/user.dto.js";
+import { resolveLocale } from "@/modules/mail/helpers/resolveLocale.js";
+import { UserAgent } from "@/common/decorators/userAgent.decorator.js";
+import { Cookie } from "@/common/decorators/cookie.decorator.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
+import { UserMapper } from "@/modules/users/user.mapper.js";
+import { Session } from "../decorators/session.decorator.js";
+import { AuthService } from "../services/auth.service.js";
 import { Throttle } from "@nestjs/throttler";
-import { AUTH_CONSTANT } from "../auth.constant";
-import * as DTOs from "../dtos/auth.dto";
+import { AUTH_CONSTANT } from "../auth.constant.js";
+import * as DTOs from "../dtos/auth.dto.js";
 import type { Response } from "express";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 @Controller("api/auth")
 export class AuthController {
@@ -63,7 +63,6 @@ export class AuthController {
   @AllowAnonymous()
   @HttpCode(HttpStatus.OK)
   @ApiValidationResponse()
-  @ApiConcurrentEmailVerificationResponse()
   @Post("forgot-password/resend")
   @Throttle({ default: AUTH_CONSTANT.THROTTLE.FORGOT_PASSWORD })
   @ApiRateLimitExceededResponse()
@@ -89,7 +88,6 @@ export class AuthController {
   @ApiRateLimitExceededResponse()
   @HttpCode(HttpStatus.OK)
   @ApiValidationResponse()
-  @ApiConcurrentEmailVerificationResponse()
   @ApiOkResponse({ type: SuccessResponseDto() })
   public async forgotPassword(
     @Body() body: DTOs.EmailAndPasswordDto,
@@ -142,7 +140,6 @@ export class AuthController {
   @Throttle({ default: AUTH_CONSTANT.THROTTLE.SIGN_UP })
   @ApiRateLimitExceededResponse()
   @ApiValidationResponse()
-  @ApiConcurrentEmailVerificationResponse()
   @HttpCode(HttpStatus.OK)
   @ApiOkResponse({ type: SuccessResponseDto() })
   public async signUpResendEmail(
@@ -165,7 +162,6 @@ export class AuthController {
   @Throttle({ default: AUTH_CONSTANT.THROTTLE.SIGN_UP })
   @ApiRateLimitExceededResponse()
   @ApiValidationResponse()
-  @ApiConcurrentEmailVerificationResponse()
   @HttpCode(HttpStatus.CREATED)
   @ApiCreatedResponse({ type: SuccessResponseDto() })
   public async signUp(
@@ -258,7 +254,7 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
     @Session() { sessionId }: { sessionId: string },
   ): Promise<void> {
-    await this.sessionService.revoke(sessionId);
+    await this.sessionService.revoke(sessionId, SessionRevokeType.LOGOUT);
 
     this.clearRefreshCookie(res);
   }
@@ -279,7 +275,7 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
     @Session() { user }: { user: UserEntity },
   ): Promise<void> {
-    await this.sessionService.revokeAll(user.id);
+    await this.sessionService.revokeAll(user.id, SessionRevokeType.LOGOUT_ALL);
 
     this.clearRefreshCookie(res);
   }

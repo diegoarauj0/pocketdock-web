@@ -1,7 +1,7 @@
-import { ForgotPasswordVerificationStrategy } from "./strategies/forgotPasswordVerification.strategy";
-import { SignUpVerificationStrategy } from "./strategies/signUpVerification.strategy";
-import { InterfaceBaseVerificationStrategy } from "./strategies/base.strategy";
-import { EmailVerificationType } from "./emailVerification.entity";
+import { ForgotPasswordVerificationStrategy } from "./strategies/forgotPasswordVerification.strategy.js";
+import { SignUpVerificationStrategy } from "./strategies/signUpVerification.strategy.js";
+import { InterfaceBaseVerificationStrategy } from "./strategies/base.strategy.js";
+import { EmailVerificationType } from "./emailVerification.entity.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()

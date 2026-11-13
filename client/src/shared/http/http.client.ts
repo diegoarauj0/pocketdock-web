@@ -2,7 +2,6 @@ import axios, { AxiosError } from "axios";
 
 export const ERROR_CODES = {
   INVALID_EMAIL_VERIFICATION_CODE: "INVALID_EMAIL_VERIFICATION_CODE",
-  CONCURRENT_EMAIL_VERIFICATION: "CONCURRENT_EMAIL_VERIFICATION",
   DISCRIMINATOR_CONFLICT: "DISCRIMINATOR_CONFLICT",
   OAUTH_EMAIL_CONFLICT: "OAUTH_EMAIL_CONFLICT",
   OAUTH_STRATEGY_ERROR: "OAUTH_STRATEGY_ERROR",
@@ -58,13 +57,14 @@ export class ApiResponseError extends Error {
   }
 
   public static axiosErrorToApiResponseError(axiosError: AxiosError): ApiResponseError | AxiosError {
-    const body = axiosError.response?.data as InterfaceApiResponseError;
+    const body = axiosError.response?.data as InterfaceApiResponseError | undefined;
+    const error = body?.error;
 
-    if (body.error !== undefined) {
+    if (error !== undefined && body !== undefined) {
       return new ApiResponseError(
-        body.error.message,
-        body.error.code,
-        body.error.details,
+        error.message,
+        error.code,
+        error.details,
         body.timestamp,
         body.statusCode,
         axiosError,

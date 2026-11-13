@@ -1,8 +1,8 @@
-import { INSTANCE_CONSTANT } from "src/modules/instances/instance.constant";
-import { DockerNetworkService } from "./dockerNetwork.service";
-import { DockerImageService } from "./dockerImage.service";
+import { INSTANCE_CONSTANT } from "@/modules/instances/instance.constant.js";
+import { DockerNetworkService } from "./dockerNetwork.service.js";
+import { DockerImageService } from "./dockerImage.service.js";
 import { Injectable, Logger } from "@nestjs/common";
-import { DockerService } from "./docker.service";
+import { DockerService } from "./docker.service.js";
 import path from "node:path";
 
 @Injectable()
@@ -71,7 +71,7 @@ export class DockerProvisionerService {
     this.logger.log(`Image "${image}" does not exist. Building...`);
 
     await this.dockerImageService.buildImage({
-      context: path.join(__dirname, ".."),
+      context: path.join(import.meta.dirname, ".."),
       dockerfile: INSTANCE_CONSTANT.DOCKERFILE,
       tag: image,
       labels: {

@@ -1,4 +1,4 @@
-import { InterfaceBaseMailStrategy, InterfaceSendProps, MailStrategyID } from "./base.strategy";
+import { InterfaceBaseMailStrategy, InterfaceSendProps, MailStrategyID } from "./base.strategy.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()

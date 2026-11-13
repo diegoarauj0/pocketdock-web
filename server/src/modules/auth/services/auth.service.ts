@@ -1,11 +1,11 @@
-import { InvalidCredentialException, InvalidCredentialReason } from "../exceptions/invalidCredential.exception";
-import { EmailVerificationService } from "src/modules/emailVerification/services/emailVerification.service";
-import { EmailVerificationType } from "src/modules/emailVerification/emailVerification.entity";
-import { PasswordService } from "src/common/services/password.service";
-import { UsersService } from "src/modules/users/services/users.service";
-import { UserEntity } from "src/modules/users/user.entity";
-import { Locale } from "src/modules/mail/mail.constant";
-import { AUTH_CONSTANT } from "../auth.constant";
+import { InvalidCredentialException, InvalidCredentialReason } from "../exceptions/invalidCredential.exception.js";
+import { EmailVerificationService } from "@/modules/emailVerification/services/emailVerification.service.js";
+import { EmailVerificationType } from "@/modules/emailVerification/emailVerification.entity.js";
+import { PasswordService } from "@/common/services/password.service.js";
+import { UsersService } from "@/modules/users/services/users.service.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
+import { Locale } from "@/modules/mail/mail.constant.js";
+import { AUTH_CONSTANT } from "../auth.constant.js";
 import { Injectable } from "@nestjs/common";
 
 interface InterfaceEmailAndPasswordProps {

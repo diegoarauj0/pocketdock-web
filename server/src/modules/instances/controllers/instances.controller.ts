@@ -1,15 +1,16 @@
-import { ApiInvalidSessionResponse } from "src/common/decorators/swagger/invalidSession.decorator";
-import { ApiRateLimitExceededResponse } from "src/common/decorators/swagger/rateLimitExceeded.decorator";
+import { ApiInvalidSessionResponse } from "@/common/decorators/swagger/invalidSession.decorator.js";
+import { ApiRateLimitExceededResponse } from "@/common/decorators/swagger/rateLimitExceeded.decorator.js";
+import { ApiInstanceLimitExceededResponse } from "@/common/decorators/swagger/instanceLimitExceeded.decorator.js";
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiCreatedResponse } from "@nestjs/swagger";
-import { ApiInvalidTokenResponse } from "src/common/decorators/swagger/invalidToken.decorator";
+import { ApiInvalidTokenResponse } from "@/common/decorators/swagger/invalidToken.decorator.js";
 import { Controller, Delete, Get, HttpCode, HttpStatus, Param, Post } from "@nestjs/common";
-import { InstanceIdParamsDto, InstancePrivateDto, InstanceStatsDto } from "../dtos/instance.dto";
-import { SuccessResponseDto } from "src/common/dtos/successResponse.dto";
-import { Session } from "src/modules/auth/decorators/session.decorator";
-import { InstancesService } from "../services/instances.service";
-import { UserEntity } from "src/modules/users/user.entity";
-import { InstanceMapper } from "../instance.mapper";
-import { INSTANCE_CONSTANT } from "../instance.constant";
+import { InstanceIdParamsDto, InstancePrivateDto, InstanceStatsDto } from "../dtos/instance.dto.js";
+import { SuccessResponseDto } from "@/common/dtos/successResponse.dto.js";
+import { Session } from "@/modules/auth/decorators/session.decorator.js";
+import { InstancesService } from "../services/instances.service.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
+import { InstanceMapper } from "../instance.mapper.js";
+import { INSTANCE_CONSTANT } from "../instance.constant.js";
 import { Throttle } from "@nestjs/throttler";
 
 @Controller("api/instances")
@@ -27,6 +28,7 @@ export class InstancesController {
   @Post()
   @Throttle({ default: INSTANCE_CONSTANT.THROTTLE.CREATE })
   @ApiRateLimitExceededResponse()
+  @ApiInstanceLimitExceededResponse()
   @HttpCode(HttpStatus.CREATED)
   public async create(@Session() { user }: { user: UserEntity }) {
     const instance = await this.instancesService.create(user);

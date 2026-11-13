@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { UserEntity } from "../user.entity";
+import { UserEntity } from "../user.entity.js";
 
 export class PublicUserResponseDto {
   @ApiProperty({
@@ -12,6 +12,9 @@ export class PublicUserResponseDto {
 
   @ApiProperty({ type: "string", description: "Nome de usuário", example: "victor" })
   public username!: UserEntity["username"];
+
+  @ApiProperty({ type: "boolean", description: "Indica se o usuário é administrador", example: false })
+  public isAdmin!: UserEntity["isAdmin"];
 
   @ApiProperty({
     type: "string",

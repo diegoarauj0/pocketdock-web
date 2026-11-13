@@ -1,5 +1,5 @@
 import { Repository, DeleteResult, EntityManager, LessThan, UpdateResult } from "typeorm";
-import { SessionEntity, SessionRevokeType } from "../session.entity";
+import { SessionEntity, SessionRevokeType } from "../session.entity.js";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Injectable } from "@nestjs/common";
 
@@ -12,6 +12,55 @@ export class SessionRepository {
 
   public findById(id: string): Promise<SessionEntity | null> {
     return this.sessionRepository.findOne({ where: { id: id } });
+  }
+
+  public findByIdAndUserIdWithUser(id: string, userId: string): Promise<SessionEntity | null> {
+    return this.sessionRepository.findOne({
+      where: { id: id, userId: userId },
+      relations: { user: true },
+      select: {
+        id: true,
+        userId: true,
+        expiresAt: true,
+        revoked: true,
+        user: {
+          id: true,
+          username: true,
+          email: true,
+          emailVerified: true,
+          isAdmin: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      },
+    });
+  }
+
+  public findAll(limit: number, offset: number, userId?: string): Promise<[SessionEntity[], number]> {
+    return this.sessionRepository.findAndCount({
+      select: {
+        id: true,
+        userId: true,
+        expiresAt: true,
+        revoked: true,
+        revokedAt: true,
+        revokeType: true,
+        ipAddress: true,
+        userAgent: true,
+        createdAt: true,
+        updatedAt: true,
+        user: {
+          id: true,
+          username: true,
+          email: true,
+        },
+      },
+      relations: { user: true },
+      where: userId === undefined ? {} : { userId: userId },
+      order: { createdAt: "DESC", id: "DESC" },
+      take: limit,
+      skip: offset,
+    });
   }
 
   public create(props: Partial<SessionEntity>): SessionEntity {
@@ -42,6 +91,21 @@ export class SessionRepository {
 
   public deleteRevokedBefore(date: Date): Promise<DeleteResult> {
     return this.sessionRepository.delete({ revoked: true, revokedAt: LessThan(date) });
+  }
+
+  public rotateRefreshToken(id: string, oldHash: string, newHash: string): Promise<UpdateResult> {
+    return this.sessionRepository.update(
+      { id: id, refreshTokenHash: oldHash },
+      { refreshTokenHash: newHash },
+    );
+  }
+
+  public updateRefreshTokenHash(id: string, oldHash: string, newHash: string): Promise<UpdateResult> {
+    return this.rotateRefreshToken(id, oldHash, newHash);
+  }
+
+  public compareAndSwapRefreshToken(id: string, oldHash: string, newHash: string): Promise<UpdateResult> {
+    return this.rotateRefreshToken(id, oldHash, newHash);
   }
 
   public withManager(entityManager: EntityManager): SessionRepository {

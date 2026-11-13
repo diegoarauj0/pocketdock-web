@@ -1,4 +1,4 @@
-import { UserEntity } from "src/modules/users/user.entity";
+import { UserEntity } from "@/modules/users/user.entity.js";
 import * as typeorm from "typeorm";
 
 export enum SessionRevokeType {
@@ -6,6 +6,7 @@ export enum SessionRevokeType {
   LOGOUT_ALL = "LOGOUT_ALL",
   EXPIRED = "EXPIRED",
   LOGOUT = "LOGOUT",
+  ADMIN = "ADMIN",
 }
 
 @typeorm.Entity("sessions")

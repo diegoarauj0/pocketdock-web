@@ -7,19 +7,19 @@ import { notificationService } from "@/shared/services/notification.service";
 import { INSTANCE_CONSTANT } from "../constants/instance.constant";
 import { useTranslation } from "react-i18next";
 import { APP_PATH } from "@/app/app.path";
-import type { UseQueryResult } from "@tanstack/react-query";
-import type { InterfaceState } from "../services/instances.service";
+import { useConfirmDialog } from "@/shared/hooks/useConfirmDialog.hook";
 
 interface InterfaceInstanceHandlersProps {
-  stateQuery: UseQueryResult<NoInfer<InterfaceState>, Error>;
   id: string;
 }
 
 export function useInstanceHandlers(props: InterfaceInstanceHandlersProps) {
-  const { id, stateQuery } = props;
+  const { id } = props;
 
   const navigate = useNavigate();
   const { t } = useTranslation("instances");
+
+  const { confirm, confirmDialog } = useConfirmDialog();
 
   const stopInstanceMutation = useStopInstanceMutation();
   const startInstanceMutation = useStartInstanceMutation();
@@ -37,7 +37,6 @@ export function useInstanceHandlers(props: InterfaceInstanceHandlersProps) {
     stopInstanceMutation.mutate(id || "", {
       onSuccess: () => {
         notificationService.success(t("NOTIFICATION_STOP_INSTANCE_SUCCESS"), notificationID);
-        stateQuery.refetch();
       },
       onError: (error) => handleMutationError(error, notificationID, t("NOTIFICATION_STOP_INSTANCE_ERROR")),
     });
@@ -51,13 +50,22 @@ export function useInstanceHandlers(props: InterfaceInstanceHandlersProps) {
     startInstanceMutation.mutate(id || "", {
       onSuccess: () => {
         notificationService.success(t("NOTIFICATION_START_INSTANCE_SUCCESS"), notificationID);
-        stateQuery.refetch();
       },
       onError: (error) => handleMutationError(error, notificationID, t("NOTIFICATION_START_INSTANCE_ERROR")),
     });
   };
 
-  const handleDeleteInstance = () => {
+  const handleDeleteInstance = async () => {
+    const confirmed = await confirm({
+      title: t("CONFIRM_DELETE_INSTANCE_TITLE"),
+      description: t("CONFIRM_DELETE_INSTANCE_DESCRIPTION"),
+      confirmLabel: t("CONFIRM_YES"),
+      cancelLabel: t("CONFIRM_NO"),
+      variant: "danger",
+    });
+
+    if (!confirmed) return;
+
     const notificationID = INSTANCE_CONSTANT.NOTIFICATION_IDS.DELETE_INSTANCE;
 
     notificationService.loading(t("NOTIFICATION_DELETE_INSTANCE_LOADING"), notificationID);
@@ -71,5 +79,5 @@ export function useInstanceHandlers(props: InterfaceInstanceHandlersProps) {
     });
   };
 
-  return { handleDeleteInstance, handleStartInstance, handleStopInstance };
+  return { handleDeleteInstance, handleStartInstance, handleStopInstance, confirmDialog };
 }

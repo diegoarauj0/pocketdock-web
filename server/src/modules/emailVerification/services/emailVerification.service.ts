@@ -1,14 +1,14 @@
-import { CryptoService } from "src/common/services/crypto.service";
-import { EmailVerificationEntity, EmailVerificationType } from "../emailVerification.entity";
-import * as invalidEmailVerificationCode from "../exceptions/invalidEmailVerificationCode.exception";
-import * as concurrentEmailVerification from "../exceptions/concurrentEmailVerification.exception";
-import { isUniqueConstraintError } from "src/infrastructure/database/helpers/isUniqueConstraintError";
-import { EmailVerificationRepository } from "../repositories/emailVerification.repository";
-import { MailTranslationService } from "src/modules/mail/services/mailTranslation.service";
-import { VerificationStrategyRegistry } from "../verificationStrategy.registry";
-import { EMAIL_VERIFICATION_CONSTANT } from "../emailVerification.constant";
-import { MailService } from "src/modules/mail/services/mail.service";
-import { Locale } from "src/modules/mail/mail.constant";
+import * as invalidEmailVerificationCode from "../exceptions/invalidEmailVerificationCode.exception.js";
+import { isUniqueConstraintError } from "@/infrastructure/database/helpers/isUniqueConstraintError.js";
+import * as concurrentEmailVerification from "../exceptions/concurrentEmailVerification.exception.js";
+import { EmailVerificationEntity, EmailVerificationType } from "../emailVerification.entity.js";
+import { EmailVerificationRepository } from "../repositories/emailVerification.repository.js";
+import { MailTranslationService } from "@/modules/mail/services/mailTranslation.service.js";
+import { VerificationStrategyRegistry } from "../verificationStrategy.registry.js";
+import { EMAIL_VERIFICATION_CONSTANT } from "../emailVerification.constant.js";
+import { MailService } from "@/modules/mail/services/mail.service.js";
+import { CryptoService } from "@/common/services/crypto.service.js";
+import { Locale } from "@/modules/mail/mail.constant.js";
 import { Injectable, Logger } from "@nestjs/common";
 
 interface InterfaceSendProps {
@@ -70,9 +70,7 @@ export class EmailVerificationService {
     const { affected } = await this.emailVerificationRepository.revoke(existsEmailVerification.id);
 
     if (affected === undefined || affected === 0) {
-      throw new concurrentEmailVerification.ConcurrentEmailVerificationException(
-        concurrentEmailVerification.ConcurrentEmailVerificationReason.REVOKE_RACE_LOST,
-      );
+      return this.logger.debug("Failed to revoke existing email verification due to a concurrent operation.");
     }
 
     const code = this.cryptoService.createRandomCode(EMAIL_VERIFICATION_CONSTANT.CODE_LENGTH);
@@ -94,9 +92,12 @@ export class EmailVerificationService {
       await this.sendEmail({ emailVerificationType, email: normalizedEmail, code, locale });
     } catch (error) {
       if (isUniqueConstraintError(error)) {
-        throw new concurrentEmailVerification.ConcurrentEmailVerificationException(
-          concurrentEmailVerification.ConcurrentEmailVerificationReason.DUPLICATE_ACTIVE_VERIFICATION,
+        this.logger.debug(
+          "Failed to create email verification due to an existing active verification of the same type.",
+          { type: emailVerificationType },
         );
+
+        return;
       }
 
       throw error;
@@ -114,10 +115,12 @@ export class EmailVerificationService {
     );
 
     if (existsEmailVerification) {
-      return this.logger.debug("Verification email was not created because an active verification already exists", {
-        emailVerificationType,
-        email: normalizedEmail,
-      });
+      this.logger.debug("Existing email verification found. Revoking previous verification.");
+      const { affected } = await this.emailVerificationRepository.revoke(existsEmailVerification.id);
+
+      if (affected === undefined || affected === 0) {
+        return this.logger.debug("Failed to revoke existing email verification due to a concurrent operation.");
+      }
     }
 
     const code = this.cryptoService.createRandomCode(EMAIL_VERIFICATION_CONSTANT.CODE_LENGTH);

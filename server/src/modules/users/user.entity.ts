@@ -1,5 +1,5 @@
 import { Column, Entity, Index, PrimaryColumn, UpdateDateColumn } from "typeorm";
-import { USER_CONSTANT } from "./user.constant";
+import { USER_CONSTANT } from "./user.constant.js";
 import { CreateDateColumn } from "typeorm";
 
 @Entity({ name: "users" })
@@ -19,6 +19,9 @@ export class UserEntity {
 
   @Column({ type: "boolean", default: false })
   public emailVerified!: boolean;
+
+  @Column({ type: "boolean", default: false })
+  public isAdmin!: boolean;
 
   @CreateDateColumn()
   public createdAt!: Date;

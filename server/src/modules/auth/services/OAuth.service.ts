@@ -1,12 +1,12 @@
-import { CryptoService } from "src/common/services/crypto.service";
-import { OAuthEmailConflictException, OAuthEmailConflictReason } from "../exceptions/OAuthEmailConflict.exception";
-import { InvalidOAuthStateException, InvalidOAuthStateReason } from "../exceptions/invalidOAuthState.exception";
-import { AccountsService } from "src/modules/accounts/services/accounts.service";
-import { AccountProvider } from "src/modules/accounts/account.entity";
-import { UsersService } from "src/modules/users/services/users.service";
-import { OAuthStrategyID } from "../strategies/base.strategy";
-import { OAuthStrategyRegistry } from "../OAuthStrategy.registry";
-import { UserEntity } from "src/modules/users/user.entity";
+import { OAuthEmailConflictException, OAuthEmailConflictReason } from "../exceptions/OAuthEmailConflict.exception.js";
+import { InvalidOAuthStateException, InvalidOAuthStateReason } from "../exceptions/invalidOAuthState.exception.js";
+import { AccountsService } from "@/modules/accounts/services/accounts.service.js";
+import { UsersService } from "@/modules/users/services/users.service.js";
+import { AccountProvider } from "@/modules/accounts/account.entity.js";
+import { CryptoService } from "@/common/services/crypto.service.js";
+import { OAuthStrategyRegistry } from "../OAuthStrategy.registry.js";
+import { OAuthStrategyID } from "../strategies/base.strategy.js";
+import { UserEntity } from "@/modules/users/user.entity.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()

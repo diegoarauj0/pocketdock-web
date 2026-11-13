@@ -1,6 +1,6 @@
-import { EmailVerificationType } from "src/modules/emailVerification/emailVerification.entity";
-import { EMAIL_VERIFICATION_CONSTANT } from "src/modules/emailVerification/emailVerification.constant";
-import { Locale, MAIL_CONSTANT } from "../mail.constant";
+import { EmailVerificationType } from "@/modules/emailVerification/emailVerification.entity.js";
+import { EMAIL_VERIFICATION_CONSTANT } from "@/modules/emailVerification/emailVerification.constant.js";
+import { Locale, MAIL_CONSTANT } from "../mail.constant.js";
 import { Injectable, Logger } from "@nestjs/common";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -27,7 +27,7 @@ type DictionaryType = Record<
 export class MailTranslationService {
   private readonly logger = new Logger(MailTranslationService.name);
 
-  private readonly i18nPath = path.join(__dirname, "..", "i18n");
+  private readonly i18nPath = path.join(import.meta.dirname, "..", "i18n");
 
   private readonly cache = new Map<Locale, DictionaryType>();
 

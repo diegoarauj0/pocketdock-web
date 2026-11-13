@@ -1,15 +1,14 @@
-import { CommonModule } from "src/common/common.module";
-import { SessionCleanupJob } from "./jobs/sessionCleanup.job";
-import { SessionRepository } from "./repositories/session.repository";
-import { SessionService } from "./services/session.service";
-import { SessionEntity } from "./session.entity";
-import { JWTService } from "./services/jwt.service";
-import { UsersModule } from "../users/users.module";
+import { CommonModule } from "@/common/common.module.js";
+import { SessionCleanupJob } from "./jobs/sessionCleanup.job.js";
+import { SessionRepository } from "./repositories/session.repository.js";
+import { SessionService } from "./services/session.service.js";
+import { SessionEntity } from "./session.entity.js";
+import { JWTService } from "./services/jwt.service.js";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { Module } from "@nestjs/common";
 
 @Module({
-  imports: [CommonModule, TypeOrmModule.forFeature([SessionEntity]), UsersModule],
+  imports: [CommonModule, TypeOrmModule.forFeature([SessionEntity])],
   providers: [SessionService, SessionRepository, JWTService, SessionCleanupJob],
   exports: [SessionService, SessionRepository],
 })

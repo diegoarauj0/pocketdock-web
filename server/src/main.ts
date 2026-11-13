@@ -1,15 +1,17 @@
-import { DockerProvisionerService } from "./infrastructure/docker/services/dockerProvisioner.service";
-import { INestApplication, LogLevel } from "@nestjs/common";
+import { DockerProvisionerService } from "./infrastructure/docker/services/dockerProvisioner.service.js";
+import { LogLevel } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
-import { setupSwagger } from "./config/swagger";
+import { NestExpressApplication } from "@nestjs/platform-express";
+import { setupSwagger } from "./config/swagger.js";
 import cookieParser from "cookie-parser";
-import { AppModule } from "./app.module";
-import { env } from "./config/env";
+import { AppModule, ObserveInstrument } from "./app.module.js";
+import { env } from "./config/env.js";
 import helmet from "helmet";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: env.LOG_CONTEXTS as LogLevel[],
+    instrument: ObserveInstrument,
   });
 
   app.enableShutdownHooks();
@@ -21,7 +23,11 @@ async function bootstrap() {
   await app.listen(env.PORT);
 }
 
-function configureApp(app: INestApplication) {
+function configureApp(app: NestExpressApplication) {
+  if (env.TRUST_PROXY) {
+    app.set("trust proxy", true);
+  }
+
   app.use(helmet());
 
   app.enableCors({

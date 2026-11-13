@@ -1,11 +1,12 @@
-import { MailStrategyID } from "src/modules/mail/strategies/base.strategy";
+//Não utilizar @ para evitar incompatibilidade com o typeorm cli
+import { MailStrategyID } from "../modules/mail/strategies/base.strategy.js";
 import { randomBytes } from "node:crypto";
 import { config } from "dotenv";
 import path from "node:path";
 import { z } from "zod";
 
 config({
-  path: [path.join(__dirname, "..", "..", "..", ".env")],
+  path: [path.join(import.meta.dirname, "..", "..", "..", ".env")],
 });
 
 const envSchema = z.object({
@@ -28,12 +29,36 @@ const envSchema = z.object({
   DOCKER_HOST: z.string().default("unix:///var/run/docker.sock"),
   MAX_MEMORY_IN_MB: z.coerce.number().default(512),
   MAX_NANO_CPUS: z.coerce.number().default(1000000000),
+  MAX_INSTANCES_PER_USER: z.coerce.number().int().positive().default(3),
   INSTANCE_DOMAIN: z.string().default("localhost"),
   INSTANCE_PROTOCOL: z.enum(["http", "https"]).default(process.env.NODE_ENV === "production" ? "https" : "http"),
+  INSTANCE_DATA_DIR: z
+    .string()
+    .default("instances"),
+  TRUST_PROXY: z
+    .string()
+    .optional()
+    .default("false")
+    .transform((val) => {
+      const normalized = (val ?? "").trim().toLowerCase();
+      return normalized === "true" || normalized === "1" || normalized === "yes" || normalized === "on";
+    }),
   LOG_CONTEXTS: z
     .string()
     .transform((val) => val.split(",").map((item) => item.trim()))
     .default(["log", "error"]),
+  LOCK_DEFAULT_TIMEOUT_MS: z.coerce.number().int().positive().default(30_000),
+  OBSERVE_APP_KEY: z.string().optional(),
+  OBSERVE_APP_SECRET: z.string().optional(),
+  BOOTSTRAP_ADMIN_EMAIL: z
+    .string()
+    .default("")
+    .transform((val) =>
+      val
+        .split(",")
+        .map((item) => item.trim().toLowerCase())
+        .filter((item) => item.length > 0),
+    ),
 });
 
 const { data, error, success } = envSchema.safeParse(process.env);

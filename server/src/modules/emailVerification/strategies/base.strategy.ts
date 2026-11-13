@@ -1,4 +1,4 @@
-import { EmailVerificationType } from "../emailVerification.entity";
+import { EmailVerificationType } from "../emailVerification.entity.js";
 
 export interface InterfaceBaseVerificationStrategy<Payload = any> {
   emailVerificationType: EmailVerificationType;

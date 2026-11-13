@@ -1,7 +1,7 @@
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository, UpdateResult } from "typeorm";
 import { Injectable } from "@nestjs/common";
-import { UserEntity } from "../user.entity";
+import { UserEntity } from "../user.entity.js";
 
 @Injectable()
 export class UsersRepository {
@@ -26,8 +26,42 @@ export class UsersRepository {
     return this.usersRepository.findOneBy({ email: email });
   }
 
+  public countByAdmin(): Promise<number> {
+    return this.usersRepository.countBy({ isAdmin: true });
+  }
+
+  public findAll(limit: number, offset: number): Promise<[UserEntity[], number]> {
+    const select = {
+      id: true,
+      username: true,
+      email: true,
+      emailVerified: true,
+      isAdmin: true,
+      createdAt: true,
+      updatedAt: true,
+    };
+
+    return this.usersRepository.findAndCount({
+      select: select,
+      order: { createdAt: "DESC", id: "DESC" },
+      take: limit,
+      skip: offset,
+    });
+  }
+
   public findById(id: string): Promise<UserEntity | null> {
-    return this.usersRepository.findOneBy({ id: id });
+    return this.usersRepository.findOne({
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        emailVerified: true,
+        isAdmin: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+      where: { id: id },
+    });
   }
 
   public create(props: Partial<UserEntity>): UserEntity {

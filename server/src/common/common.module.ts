@@ -1,5 +1,5 @@
-import { CryptoService } from "./services/crypto.service";
-import { PasswordService } from "./services/password.service";
+import { CryptoService } from "./services/crypto.service.js";
+import { PasswordService } from "./services/password.service.js";
 import { Module } from "@nestjs/common";
 
 @Module({

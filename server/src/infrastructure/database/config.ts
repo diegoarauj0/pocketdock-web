@@ -1,4 +1,5 @@
-import { env } from "src/config/env";
+//Não utilizar @ para evitar incompatibilidade com o typeorm cli
+import { env } from "../../config/env.js";
 import { DataSourceOptions } from "typeorm";
 
 export default {
@@ -8,7 +9,6 @@ export default {
   username: env.POSTGRES_USER,
   password: env.POSTGRES_PASSWORD,
   database: env.POSTGRES_DB,
-  migrationsRun: true,
   logging: ["error", "warn", "migration"],
   synchronize: false,
   entities: ["dist/**/*.entity.{js,ts}"],

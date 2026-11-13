@@ -1,6 +1,6 @@
-import { BaseException, BaseExceptionCode } from "src/common/exceptions/base.exception";
+import { BaseException, BaseExceptionCode } from "@/common/exceptions/base.exception.js";
 import { HttpStatus } from "@nestjs/common";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 export enum InvalidTokenReason {
   REQUIRED = "REQUIRED",

@@ -1,22 +1,22 @@
 import { ApiCreatedResponse, ApiFoundResponse, ApiOperation } from "@nestjs/swagger";
-import { ApiInvalidOAuthStateResponse } from "src/common/decorators/swagger/invalidOAuthState.decorator";
-import { ApiRateLimitExceededResponse } from "src/common/decorators/swagger/rateLimitExceeded.decorator";
-import { ApiOAuthEmailConflictResponse } from "src/common/decorators/swagger/OAuthEmailConflict.decorator";
-import { ApiOAuthStrategyErrorResponse } from "src/common/decorators/swagger/OAuthStrategy.decorator";
-import { ApiValidationResponse } from "src/common/decorators/swagger/validation.decorator";
-import { StrategyIDParamsDto, CallbackQueriesDto, AuthorizeResponseDto } from "../dtos/OAuth.dto";
-import { SessionService } from "src/modules/sessions/services/session.service";
+import { ApiInvalidOAuthStateResponse } from "@/common/decorators/swagger/invalidOAuthState.decorator.js";
+import { ApiRateLimitExceededResponse } from "@/common/decorators/swagger/rateLimitExceeded.decorator.js";
+import { ApiOAuthEmailConflictResponse } from "@/common/decorators/swagger/OAuthEmailConflict.decorator.js";
+import { ApiOAuthStrategyErrorResponse } from "@/common/decorators/swagger/OAuthStrategy.decorator.js";
+import { ApiValidationResponse } from "@/common/decorators/swagger/validation.decorator.js";
+import { StrategyIDParamsDto, CallbackQueriesDto, AuthorizeResponseDto } from "../dtos/OAuth.dto.js";
+import { SessionService } from "@/modules/sessions/services/session.service.js";
 import { Controller, Get, Ip, Param, Post, Query, Res } from "@nestjs/common";
-import { AllowAnonymous } from "../decorators/allowAnonymous.decorator";
-import { SESSION_CONSTANT } from "src/modules/sessions/session.constant";
-import { UserAgent } from "src/common/decorators/userAgent.decorator";
-import { Cookie } from "src/common/decorators/cookie.decorator";
-import { OAuthService } from "../services/OAuth.service";
+import { AllowAnonymous } from "../decorators/allowAnonymous.decorator.js";
+import { SESSION_CONSTANT } from "@/modules/sessions/session.constant.js";
+import { UserAgent } from "@/common/decorators/userAgent.decorator.js";
+import { Cookie } from "@/common/decorators/cookie.decorator.js";
+import { OAuthService } from "../services/OAuth.service.js";
 import { Throttle } from "@nestjs/throttler";
-import { AUTH_CONSTANT } from "../auth.constant";
+import { AUTH_CONSTANT } from "../auth.constant.js";
 import type { Response } from "express";
-import { env } from "src/config/env";
-import { SuccessResponseDto } from "src/common/dtos/successResponse.dto";
+import { env } from "@/config/env.js";
+import { SuccessResponseDto } from "@/common/dtos/successResponse.dto.js";
 
 @Controller("api/oauth")
 export class OAuthController {

@@ -1,7 +1,7 @@
-import { OAuthStrategyErrorReason, OAuthStrategyException } from "../exceptions/OAuthStrategy.exception";
-import { InterfaceBaseOAuthStrategy, OAuthStrategyID } from "./base.strategy";
+import { OAuthStrategyErrorReason, OAuthStrategyException } from "../exceptions/OAuthStrategy.exception.js";
+import { InterfaceBaseOAuthStrategy, OAuthStrategyID } from "./base.strategy.js";
 import { Logger } from "@nestjs/common";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 import axios from "axios";
 
 interface InterfaceGoogleTokenResponse {
@@ -90,6 +90,11 @@ export class GoogleOAuthStrategy implements InterfaceBaseOAuthStrategy {
       return response.data;
     } catch (error) {
       this.logger.error("Failed to communicate with OAuth provider", error);
+
+      if (error instanceof OAuthStrategyException) {
+        throw error;
+      }
+
       throw new OAuthStrategyException(this.OAuthStrategyID, OAuthStrategyErrorReason.TOKEN_EXCHANGE_FAILED);
     }
   }
@@ -111,6 +116,11 @@ export class GoogleOAuthStrategy implements InterfaceBaseOAuthStrategy {
       return response.data;
     } catch (error) {
       this.logger.error("Failed to communicate with OAuth provider", error);
+
+      if (error instanceof OAuthStrategyException) {
+        throw error;
+      }
+
       throw new OAuthStrategyException(this.OAuthStrategyID, OAuthStrategyErrorReason.USER_INFO_FETCH_FAILED);
     }
   }

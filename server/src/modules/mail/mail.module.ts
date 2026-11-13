@@ -1,9 +1,9 @@
-import { MailTemplateService } from "./services/mailTemplate.service";
-import { MailTranslationService } from "./services/mailTranslation.service";
-import { ResendMailStrategy } from "./strategies/resend.strategy";
-import { LocalMailStrategy } from "./strategies/local.strategy";
-import { MailStrategyRegistry } from "./mailStrategy.registry";
-import { MailService } from "./services/mail.service";
+import { MailTemplateService } from "./services/mailTemplate.service.js";
+import { MailTranslationService } from "./services/mailTranslation.service.js";
+import { ResendMailStrategy } from "./strategies/resend.strategy.js";
+import { LocalMailStrategy } from "./strategies/local.strategy.js";
+import { MailStrategyRegistry } from "./mailStrategy.registry.js";
+import { MailService } from "./services/mail.service.js";
 import { Module } from "@nestjs/common";
 
 @Module({

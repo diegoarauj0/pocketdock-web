@@ -1,4 +1,4 @@
-import { Locale, MAIL_CONSTANT } from "../mail.constant";
+import { Locale, MAIL_CONSTANT } from "../mail.constant.js";
 
 export function resolveLocale(acceptLanguage: string | undefined): Locale {
   if (acceptLanguage === undefined) return MAIL_CONSTANT.DEFAULT_LOCALE;

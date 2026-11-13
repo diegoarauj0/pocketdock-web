@@ -1,16 +1,17 @@
-import { EmailVerificationModule } from "../emailVerification/emailVerification.module";
-import { GoogleOAuthStrategy } from "./strategies/google.strategy";
-import { OAuthStrategyRegistry } from "./OAuthStrategy.registry";
-import { OAuthController } from "./controllers/OAuth.controller";
-import { AuthController } from "./controllers/auth.controller";
-import { AccountsModule } from "../accounts/accounts.module";
-import { SessionModule } from "../sessions/session.module";
-import { OAuthService } from "./services/OAuth.service";
-import { CommonModule } from "src/common/common.module";
-import { AuthService } from "./services/auth.service";
-import { UsersModule } from "../users/users.module";
+import { EmailVerificationModule } from "../emailVerification/emailVerification.module.js";
+import { GoogleOAuthStrategy } from "./strategies/google.strategy.js";
+import { OAuthStrategyRegistry } from "./OAuthStrategy.registry.js";
+import { OAuthController } from "./controllers/OAuth.controller.js";
+import { AuthController } from "./controllers/auth.controller.js";
+import { AccountsModule } from "../accounts/accounts.module.js";
+import { SessionModule } from "../sessions/session.module.js";
+import { OAuthService } from "./services/OAuth.service.js";
+import { CommonModule } from "@/common/common.module.js";
+import { AuthService } from "./services/auth.service.js";
+import { UsersModule } from "../users/users.module.js";
 import { Module } from "@nestjs/common";
-import { AuthGuard } from "./guards/auth.guard";
+import { AdminGuard } from "./guards/admin.guard.js";
+import { AuthGuard } from "./guards/auth.guard.js";
 import { APP_GUARD } from "@nestjs/core";
 
 @Module({
@@ -20,6 +21,10 @@ import { APP_GUARD } from "@nestjs/core";
     {
       provide: APP_GUARD,
       useClass: AuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AdminGuard,
     },
     AuthService,
     OAuthService,

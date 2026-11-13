@@ -1,7 +1,7 @@
-import { InstanceEntity } from "../instance.entity";
+import { InstanceEntity, InstanceStatus } from "../instance.entity.js";
+import { Repository, UpdateResult } from "typeorm";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Injectable } from "@nestjs/common";
-import { DeleteResult, LessThan, Repository } from "typeorm";
 
 @Injectable()
 export class InstanceRepository {
@@ -14,12 +14,44 @@ export class InstanceRepository {
     return this.instanceRepository.findOne({ where: { id: id, userId: userId } });
   }
 
+  public findById(id: string): Promise<InstanceEntity | null> {
+    return this.instanceRepository.findOne({
+      where: { id: id },
+      relations: { user: true },
+    });
+  }
+
   public findByUserId(userId: string): Promise<InstanceEntity[]> {
     return this.instanceRepository.find({ where: { userId: userId } });
   }
 
-  public findCreatedBefore(date: Date): Promise<InstanceEntity[]> {
-    return this.instanceRepository.find({ where: { createdAt: LessThan(date) } });
+  public countByUserId(userId: string): Promise<number> {
+    return this.instanceRepository.count({ where: { userId: userId } });
+  }
+
+  public findAll(limit: number, offset: number, userId?: string): Promise<[InstanceEntity[], number]> {
+    const select = {
+      id: true,
+      userId: true,
+      status: true,
+      containerName: true,
+      createdAt: true,
+      updatedAt: true,
+      user: {
+        id: true,
+        username: true,
+        email: true,
+      },
+    };
+
+    return this.instanceRepository.findAndCount({
+      select: select,
+      relations: { user: true },
+      where: userId === undefined ? {} : { userId: userId },
+      order: { createdAt: "DESC", id: "DESC" },
+      take: limit,
+      skip: offset,
+    });
   }
 
   public create(props: Partial<InstanceEntity>): InstanceEntity {
@@ -30,11 +62,7 @@ export class InstanceRepository {
     return this.instanceRepository.save(instance);
   }
 
-  public remove(instance: InstanceEntity): Promise<InstanceEntity> {
-    return this.instanceRepository.remove(instance);
-  }
-
-  public delete(id: string): Promise<DeleteResult> {
-    return this.instanceRepository.delete({ id: id });
+  public updateStatus(id: string, status: InstanceStatus): Promise<UpdateResult> {
+    return this.instanceRepository.update({ id: id }, { status: status });
   }
 }

@@ -1,4 +1,4 @@
-import { DockerService } from "./docker.service";
+import { DockerService } from "./docker.service.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()

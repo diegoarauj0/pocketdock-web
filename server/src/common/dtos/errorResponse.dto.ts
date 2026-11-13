@@ -1,4 +1,4 @@
-import { BaseExceptionCode } from "../exceptions/base.exception";
+import { BaseExceptionCode } from "../exceptions/base.exception.js";
 import { ApiProperty } from "@nestjs/swagger";
 
 export function ErrorResponseDto(name: string, message?: string, statusCode?: number, code?: BaseExceptionCode) {

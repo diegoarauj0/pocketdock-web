@@ -1,7 +1,7 @@
 import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus, Logger } from "@nestjs/common";
-import { BaseException } from "../exceptions/base.exception";
+import { BaseException } from "../exceptions/base.exception.js";
 import type { Request, Response } from "express";
-import { env } from "src/config/env";
+import { env } from "@/config/env.js";
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
